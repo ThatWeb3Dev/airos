@@ -339,7 +339,7 @@ import SwiftUI
     }
 
     private func activated(_ a: NSRunningApplication) {
-        guard let id = a.bundleIdentifier, id != Bundle.main.bundleIdentifier else { return }
+        guard a.activationPolicy == .regular, let id = a.bundleIdentifier, id != Bundle.main.bundleIdentifier else { return }
         runner.activated(a)
         frontApp = (id, a.localizedName ?? id)
         // A board that is open stays open.

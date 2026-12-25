@@ -10,6 +10,7 @@ import SwiftUI
     @Published var timerStart: Date?
     @Published var showsTimer = false
     @Published var hidden = false
+    @Published var toolbarShown = false
 }
 
 final class FloatingPanel: NSPanel {
@@ -73,7 +74,7 @@ final class FloatingPanel: NSPanel {
         let board = drawing ? m.prefs.board : .overlay
         let needed = m.isTracking || drawing || !m.ink.document.isEmpty
         for (p, v, _) in inkPanels {
-            let takesClicks = drawing && (board != .overlay || !m.prefs.clickThrough)
+            let takesClicks = drawing && (board != .overlay || !m.prefs.clickThrough || !m.isTracking)
             p.ignoresMouseEvents = !takesClicks
             p.allowsKey = takesClicks
             v.layer?.backgroundColor = InkModel.background(board)
@@ -206,6 +207,7 @@ final class FloatingPanel: NSPanel {
     // MARK: Drawing toolbar
 
     private func updateToolbar(visible: Bool) {
+        if state.toolbarShown != visible { state.toolbarShown = visible }
         guard visible else { toolbar?.orderOut(nil); return }
         if toolbar == nil {
             let p = FloatingPanel(frame: .zero, level: .screenSaver + 1, clickThrough: false)

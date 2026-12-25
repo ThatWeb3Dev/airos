@@ -77,6 +77,7 @@ struct AnalyticsPage: View {
     private func duration(_ s: Double) -> String { s < 60 ? "\(Int(s)) s" : s < 3600 ? "\(Int(s / 60)) min" : String(format: "%d h %02d min", Int(s) / 3600, Int(s) / 60 % 60) }
     private func chart(_ d: [DayStats], y: @escaping (DayStats) -> Double) -> some View {
         Chart(d) { BarMark(x: .value("Day", String($0.day.suffix(5))), y: .value("Value", y($0)), width: 16).foregroundStyle(Palette.cyan).cornerRadius(3) }
+            .chartXAxis { AxisMarks { AxisValueLabel() } }
             .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { AxisGridLine().foregroundStyle(Palette.line); AxisValueLabel() } }.frame(height: 140)
     }
     private func bars(_ rows: [(String, Double, String)]) -> some View {

@@ -141,9 +141,9 @@ import SwiftUI
         m.prefs.onboarded = true
         m.stage.updateHUD()
         let demo = SyntheticHand.pose(.point).hand(at: CGPoint(x: 1.15, y: 0.85), size: 0.33), left = SyntheticHand.pose(.openPalm).hand(at: CGPoint(x: 0.5, y: 0.9), size: 0.33, side: .left)
-        for (n, step) in [("setup-click", Onboarding.Step.click), ("setup-ready", .ready)] {
+        for (n, step) in [("setup-ready", Onboarding.Step.ready)] {
             let w = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 1024, height: 700), styleMask: [.titled], backing: .buffered, defer: false)
-            w.isReleasedWhenClosed = false; w.contentView = NSHostingView(rootView: ZStack { Palette.void; Onboarding(step: step) }.foregroundStyle(Palette.text).environmentObject(m).preferredColorScheme(.dark))
+            w.isReleasedWhenClosed = false; w.contentView = NSHostingView(rootView: ZStack { Palette.void; Onboarding(step: step) }.frame(width: 1024, height: 660).foregroundStyle(Palette.text).environmentObject(m).preferredColorScheme(.dark))
             w.makeKeyAndOrderFront(nil); await shot(n); w.close()
         }
         m.stop()

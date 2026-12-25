@@ -23,7 +23,7 @@ struct StageView: View {
                 if let a = model.pending { ConfirmView(action: a) }
                 if let h = state.hold, !wheel.isOpen { HoldBadge(name: h.name, progress: h.progress) }
                 if let t = state.toast { ToastView(toast: t).transition(.move(edge: .bottom).combined(with: .opacity)) }
-            }.frame(maxWidth: .infinity).padding(.bottom, 96)
+            }.frame(maxWidth: .infinity).padding(.bottom, state.toolbarShown ? 176 : 96)
         }
         .opacity(state.hidden ? 0 : 1)
         .preferredColorScheme(.dark)
