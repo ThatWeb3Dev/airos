@@ -194,7 +194,7 @@ final class GestureEngine {
         case .media: media(hand, pose, now, &out)
         case .scroll:
             scroll(hand, pose, now, &out)
-            if pose == .point || pose == .lShape || pinch.isDown || index != .none { steerAndClick(index, middle, raw, now, &out) } else { mapper.lift() }
+            if pose == .point || pose == .lShape || pinch.isDown || index != .none || middle != .none { steerAndClick(index, middle, raw, now, &out) } else { mapper.lift() }
         case .window: window(pose, index, middle, raw, now, &out)
         }
         discrete(hand, pose, busy, now, &out)
@@ -233,7 +233,7 @@ final class GestureEngine {
         } else { zoomGrip.reset() }
 
         scroll(hand, pose, now, &out)
-        if [.point, .lShape, .pinch, .middlePinch].contains(pose) || pinch.isDown || pressPoint != nil || index != .none {
+        if [.point, .lShape, .pinch, .middlePinch].contains(pose) || pinch.isDown || pressPoint != nil || index != .none || middle != .none {
             steerAndClick(index, middle, raw, now, &out)
         } else { mapper.lift() }
     }
@@ -252,7 +252,7 @@ final class GestureEngine {
         }
         if index == .began && !pinchBlocked {
             var count = 1, at = pointer
-            if let l = lastClick, now - l.time < 0.55, l.point.distance(to: pointer) < 0.05 { count = min(l.count + 1, 3); at = l.point }
+            if let l = lastClick, now - l.time < 0.7, l.point.distance(to: pointer) < 0.05 { count = min(l.count + 1, 3); at = l.point }
             lastClick = (now, at, count)
             pressPoint = at; dragging = false; buttonIsDown = true
             out.intents.append(.press(at, clicks: count))

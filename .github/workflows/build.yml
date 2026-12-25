@@ -29,6 +29,14 @@ jobs:
           xcodebuild -project AirOS.xcodeproj -scheme AirOS -configuration Release -derivedDataPath /tmp/dr -destination 'generic/platform=macOS' ARCHS=arm64 build > out/release.log 2>&1 || true
           codesign -dvv --entitlements - /tmp/dr/Build/Products/Release/AirOS.app > out/signature.txt 2>&1 || true
           ditto -c -k --keepParent /tmp/dr/Build/Products/Release/AirOS.app out/AirOS-app.zip || true
+      - name: Installer without Xcode
+        run: |
+          for x in 16.4 26.3; do
+            DEVELOPER_DIR=/Applications/Xcode_$x.app/Contents/Developer AIROS_NO_XCODE=1 AIROS_DEST=/tmp/inst-$x AIROS_NO_OPEN=1 bash install.sh > out/install-$x.txt 2>&1 || true
+          done
+          DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer AIROS_DEST=/tmp/inst-x AIROS_NO_OPEN=1 bash install.sh > out/install-xcode.txt 2>&1 || true
+          ls -R /tmp/inst-26.3 | head -30 >> out/install-26.3.txt
+          /tmp/inst-26.3/AirOS.app/Contents/MacOS/AirOS & P=$!; sleep 5; kill -0 $P && echo RUNS >> out/install-26.3.txt; screencapture -x -t jpg out/shots/installed.jpg; kill -9 $P || true
       - name: Keep the output
         run: |
           git config user.name ThatWeb3Dev; git config user.email 153332791+ThatWeb3Dev@users.noreply.github.com

@@ -208,6 +208,7 @@ struct HUDView: View {
 }
 
 struct InkToolbar: View {
+    static let width: CGFloat = 900
     @EnvironmentObject var model: AppModel
     @ObservedObject var ink: InkModel
     var body: some View {
@@ -240,8 +241,8 @@ struct InkToolbar: View {
                 icon("text.viewfinder", "Read handwriting", enabled: !ink.document.isEmpty && !ink.isReading) { ink.readHandwriting() }
                 Menu { Button("Export as PNG") { ink.export(.png) }; Button("Export as PDF") { ink.export(.pdf) } } label: { Image(systemName: "square.and.arrow.up") }.menuStyle(.borderlessButton).menuIndicator(.hidden).frame(width: 26).disabled(ink.document.isEmpty).help("Export")
                 Button("Done") { model.stage.closeBoard() }.buttonStyle(PrimaryButton())
-            }.buttonStyle(.plain).padding(.horizontal, 14).frame(height: 54).glass(16)
-        }.fixedSize().foregroundStyle(Palette.text).preferredColorScheme(.dark)
+            }.buttonStyle(.plain).padding(.horizontal, 14).frame(height: 54).glass(16).fixedSize()
+        }.foregroundStyle(Palette.text).preferredColorScheme(.dark)
     }
     private func icon(_ s: String, _ help: String, on: Bool = false, enabled: Bool = true, _ run: @escaping () -> Void) -> some View {
         Button(action: run) { Image(systemName: s).font(.system(size: 14)).frame(width: 27, height: 27).foregroundStyle(on ? Palette.cyan : Palette.text).contentShape(.rect) }.disabled(!enabled).opacity(enabled ? 1 : 0.35).help(help).accessibilityLabel(help)

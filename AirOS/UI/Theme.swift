@@ -155,10 +155,10 @@ struct PoseGlyph: View {
             func at(_ p: CGPoint) -> CGPoint { CGPoint(x: size.width / 2 + (p.x - (xs.min()! + w / 2)) * k, y: size.height / 2 + (p.y - (ys.min()! + t / 2)) * k) }
             for (a, b) in Joint.bones {
                 var p = Path(); p.move(to: at(h[a])); p.addLine(to: at(h[b]))
-                c.stroke(p, with: .color(color.opacity(0.55)), style: .init(lineWidth: 1.6, lineCap: .round))
+                c.stroke(p, with: .color(color.opacity(0.55)), style: .init(lineWidth: min(2.6, max(1.4, size.width * 0.03)), lineCap: .round))
             }
             for j in Joint.allCases {
-                let r: CGFloat = j.isTip ? 2.6 : 1.5, p = at(h[j])
+                let r = min(j.isTip ? 4.5 : 2.6, size.width * (j.isTip ? 0.045 : 0.03)), p = at(h[j])
                 c.fill(Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r)), with: .color(j.isTip ? .white : color))
             }
         }.accessibilityLabel(pose.title)

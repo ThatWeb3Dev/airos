@@ -183,6 +183,12 @@ import QuartzCore
 
     private func global(_ e: NSEvent) -> CGPoint { convert(e.locationInWindow, from: nil) + origin }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override var acceptsFirstResponder: Bool { true }
+    override func keyDown(with e: NSEvent) {
+        if e.keyCode == Keyboard.escape { model.stage.closeBoard() }
+        else if e.modifierFlags.contains(.command), e.charactersIgnoringModifiers?.lowercased() == "z" { e.modifierFlags.contains(.shift) ? model.ink.redo() : model.ink.undo() }
+        else { super.keyDown(with: e) }
+    }
     override func mouseDown(with e: NSEvent) { model.ink.begin(global(e)) }
     override func mouseDragged(with e: NSEvent) { model.ink.move(global(e)) }
     override func mouseUp(with e: NSEvent) { model.ink.end() }

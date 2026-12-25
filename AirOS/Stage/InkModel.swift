@@ -54,7 +54,7 @@ import UniformTypeIdentifiers
         changed?()
     }
     func hover(_ p: CGPoint?) { hoverPoint = p; laserPoint = nil; erasePoint = nil; changed?() }
-    func laser(_ p: CGPoint?) { laserPoint = p; hoverPoint = nil; model?.stage.update(); changed?() }
+    func laser(_ p: CGPoint?) { let switched = (p == nil) != (laserPoint == nil); laserPoint = p; hoverPoint = nil; if switched { model?.stage.update() }; changed?() }
     func erase(_ p: CGPoint) { hoverPoint = nil; laserPoint = nil; erasePoint = p; document.erase(at: p, radius: Self.eraserRadius); changed?() }
     func endAll() { end(); laserPoint = nil; hoverPoint = nil; erasePoint = nil; changed?() }
     func clear() { live = nil; document.clear(); recognizedText = nil; changed?(); model?.stage.update() }

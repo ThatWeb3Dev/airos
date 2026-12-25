@@ -136,18 +136,27 @@ import SwiftUI
         let m = AppModel.shared
         func shot(_ n: String, _ s: Double = 1.6) async { await wait(0.9); print("SHOT \(n)"); fflush(stdout); await wait(s) }
         NSApp.activate()
-        if let w = NSApp.windows.first(where: { $0.title == "AirOS" }) { w.setFrame(CGRect(x: 20, y: 40, width: 1240, height: 800), display: true) }
+        if let w = NSApp.windows.first(where: { $0.title == "AirOS" }) { w.setFrame(CGRect(x: 0, y: 0, width: 1024, height: 742), display: true) }
         m.prefs.onboarded = false; await shot("onboarding")
         m.prefs.onboarded = true
         m.stage.updateHUD()
         let demo = SyntheticHand.pose(.point).hand(at: CGPoint(x: 1.15, y: 0.85), size: 0.33), left = SyntheticHand.pose(.openPalm).hand(at: CGPoint(x: 0.5, y: 0.9), size: 0.33, side: .left)
+        for (n, step) in [("setup-click", Onboarding.Step.click), ("setup-ready", .ready)] {
+            let w = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 1024, height: 700), styleMask: [.titled], backing: .buffered, defer: false)
+            w.isReleasedWhenClosed = false; w.contentView = NSHostingView(rootView: ZStack { Palette.void; Onboarding(step: step) }.foregroundStyle(Palette.text).environmentObject(m).preferredColorScheme(.dark))
+            w.makeKeyAndOrderFront(nil); await shot(n); w.close()
+        }
+        m.stop()
+        let real = m.analytics.log.totalGestures
+        if real == 0 { for (g, k) in [("Pinch", 14), ("Two-finger scroll", 9), ("Swipe right", 5), ("Double pinch", 3)] { for _ in 0..<k { m.analytics.gesture(g) } }; m.analytics.use(.mouse, seconds: 900); m.analytics.use(.scroll, seconds: 420) }
         for s in Section.allCases { m.section = s; await shot(s.rawValue) }
         // The skeleton over an empty field. This is a drawing test and does not go through tracking.
         let host = NSWindow(contentRect: CGRect(x: 60, y: 60, width: 960, height: 540), styleMask: [.titled], backing: .buffered, defer: false)
         host.isReleasedWhenClosed = false
         host.contentView = NSHostingView(rootView: ZStack { Color.black; FieldGrid(); SkeletonView(hands: [demo, left], primary: .right, aspect: 16 / 9, pinch: 0.3) })
         host.makeKeyAndOrderFront(nil); await shot("skeleton"); host.close()
-        m.section = .command
+        m.section = .command; m.cinematic = true; await shot("cinematic"); m.cinematic = false
+        m.stage.appActivated(false); await shot("hud"); m.stage.appActivated(true)
         func ink(_ f: (CGFloat) -> CGPoint, _ c: Int, end: Bool = true) { m.prefs.inkColor = InkColor.palette[c].color; m.ink.begin(f(0)); for i in 1...60 { m.ink.move(f(CGFloat(i) / 60)) }; if end { m.ink.end() } }
         m.stage.openBoard()
         for (i, b) in [Board.overlay, .blackboard, .whiteboard].enumerated() {
@@ -167,6 +176,7 @@ import SwiftUI
         m.stage.openWheel(.volume); await shot("wheel-volume"); m.stage.closeWheel(); await wait(0.4)
         m.ink.laser(CGPoint(x: 700, y: 300)); m.stage.level("Volume", 0.62, symbol: "speaker.wave.2.fill"); m.stage.hold(("Command wheel", 0.6)); await shot("messages", 0.2); m.stage.hold(nil); m.ink.laser(nil)
         m.ask(.lockScreen); await shot("confirm"); m.cancelPending()
+        if real == 0 { m.analytics.erase() }
         print("DONE"); fflush(stdout)
     }
 }

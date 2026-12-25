@@ -37,7 +37,7 @@ final class FloatingPanel: NSPanel {
     private var hud: FloatingPanel?
     private var toolbar: FloatingPanel?
     private var toastTask: Task<Void, Never>?
-    private var placingHUD = false
+    private var placingHUD = false, ownWindowActive = false
     private var glowing = false
 
     func setUp(_ m: AppModel) {
@@ -89,7 +89,12 @@ final class FloatingPanel: NSPanel {
 
     /// Opens the drawing surface from the app, also while tracking is off, so it can be used with the trackpad.
     private(set) var boardIsOpen = false
-    func openBoard() { boardIsOpen = true; if model.isTracking { model.setMode(.draw, announce: false) }; update() }
+    func openBoard() {
+        boardIsOpen = true
+        if model.isTracking { model.setMode(.draw, announce: false) }
+        update()
+        if let p = inkPanels.first?.panel, p.allowsKey { p.makeKey(); p.makeFirstResponder(p.contentView) }     // so that Escape closes it
+    }
     func closeBoard() {
         boardIsOpen = false
         model.ink.endAll()
@@ -129,7 +134,7 @@ final class FloatingPanel: NSPanel {
     // MARK: Cursor effects
 
     private func view(at p: CGPoint) -> InkView? { inkPanels.first { $0.frame.contains(p) }?.view }
-    func pulse(at p: CGPoint) { if model.prefs.effects { view(at: p)?.pulse(at: p) }; glowing = true }
+    func pulse(at p: CGPoint, held: Bool = false) { if model.prefs.effects { view(at: p)?.pulse(at: p) }; if held { glowing = true } }
     func cursor(at p: CGPoint) {
         guard model.prefs.effects else { return }
         // The ring follows the cursor only while a pinch is held, so it stays out of the way otherwise.
@@ -170,7 +175,7 @@ final class FloatingPanel: NSPanel {
     // MARK: HUD
 
     func updateHUD() {
-        guard model != nil, model.prefs.showHUD, model.prefs.onboarded else { hud?.orderOut(nil); return }
+        guard model != nil, model.prefs.showHUD, model.prefs.onboarded, !ownWindowActive else { hud?.orderOut(nil); return }
         if hud == nil {
             let p = FloatingPanel(frame: CGRect(x: 0, y: 0, width: 268, height: 122), level: .statusBar, clickThrough: false, resizable: true)
             p.minSize = CGSize(width: 210, height: 58); p.maxSize = CGSize(width: 460, height: 200)
@@ -205,14 +210,23 @@ final class FloatingPanel: NSPanel {
         if toolbar == nil {
             let p = FloatingPanel(frame: .zero, level: .screenSaver + 1, clickThrough: false)
             p.isMovableByWindowBackground = true
-            let host = NSHostingView(rootView: InkToolbar(ink: model.ink).environmentObject(model))
-            host.sizingOptions = [.preferredContentSize]
+            // The bar grows upwards when recognised text is shown, so the panel has room for it and the bar sits at its bottom.
+            let host = NSHostingView(rootView: InkToolbar(ink: model.ink).environmentObject(model).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom))
+            host.sizingOptions = []
             p.contentView = host
-            p.setContentSize(host.fittingSize)
-            if let v = NSScreen.screens.first?.visibleFrame { p.setFrameOrigin(CGPoint(x: v.midX - p.frame.width / 2, y: v.minY + 18)) }
             toolbar = p
+            if let v = NSScreen.screens.first?.visibleFrame {
+                let w = min(InkToolbar.width, v.width)
+                p.setFrame(CGRect(x: v.midX - w / 2, y: v.minY + 14, width: w, height: 220), display: true)
+            }
         }
         toolbar?.orderFrontRegardless()
+    }
+
+    /// The HUD would only cover AirOS's own window, so it steps aside while that window is in use.
+    func appActivated(_ active: Bool) {
+        ownWindowActive = active && NSApp.windows.contains { $0.isVisible && $0.canBecomeMain }
+        updateHUD()
     }
 }
 

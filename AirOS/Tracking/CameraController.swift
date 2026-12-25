@@ -26,6 +26,7 @@ final class CameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDele
     override init() {
         super.init()
         output.alwaysDiscardsLateVideoFrames = true
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange]
         output.setSampleBufferDelegate(self, queue: queue)
         let nc = NotificationCenter.default
         observers.append(nc.addObserver(forName: .AVCaptureSessionRuntimeError, object: session, queue: .main) { [weak self] n in
@@ -75,7 +76,8 @@ final class CameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         guard let range = ranges.first(where: { $0.minFrameRate <= fps && fps <= $0.maxFrameRate + 0.01 }) ?? ranges.max(by: { $0.maxFrameRate < $1.maxFrameRate }),
               (try? device.lockForConfiguration()) != nil else { return }
         let rate = min(max(fps, range.minFrameRate), range.maxFrameRate)
-        let duration = abs(rate - range.maxFrameRate) < 0.01 ? range.minFrameDuration : CMTime(value: 1000, timescale: CMTimeScale(rate * 1000))
+        // The exact limits come from the range itself, because AVFoundation rejects a value that is even slightly outside.
+        let duration = abs(rate - range.maxFrameRate) < 0.05 ? range.minFrameDuration : abs(rate - range.minFrameRate) < 0.05 ? range.maxFrameDuration : CMTime(value: 1000, timescale: CMTimeScale(rate * 1000))
         device.activeVideoMinFrameDuration = duration
         device.unlockForConfiguration()
     }

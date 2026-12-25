@@ -203,7 +203,7 @@ import SwiftUI
             case .move(let p): stage.cursor(at: Displays.shared.point(p))
             case .press(let p, let n): did(n > 1 ? "Double pinch" : "Pinch", n > 1 ? "Double-click" : "Click", at: p)
             case .release: stage.cursorReleased()
-            case .rightClick(let p): did("Middle pinch", "Right-click", at: p)
+            case .rightClick: did("Middle pinch", "Right-click", at: nil)
             case .scroll: scrolled = true; if !scrolling { did("Two-finger scroll", "Scroll", at: nil, sound: false) }
             case .zoom(let n):
                 if accessibility { for _ in 0..<abs(n) { Keyboard.press(n > 0 ? 24 : 27, .maskCommand) } }
@@ -211,7 +211,7 @@ import SwiftUI
                 zoomedAt = Date()
             case .grab(let p): did("Pinch and drag", "Move window", at: p)
             case .drag(let p): stage.snapHint(WindowControl.snapZone(Displays.shared.point(p)), at: Displays.shared.point(p))
-            case .drop: stage.snapHint(nil, at: .zero)
+            case .drop: stage.snapHint(nil, at: .zero); stage.cursorReleased()
             case .laser(let p): ink.laser(Displays.shared.point(p))
             case .laserOff: ink.laser(nil)
             case .brush(let p): ink.hover(Displays.shared.point(p))
@@ -262,7 +262,8 @@ import SwiftUI
     func did(_ gesture: String?, _ action: String, at unit: CGPoint?, sound: Bool = true) {
         if let gesture { analytics.gesture(gesture) }
         lastAction = action
-        if let unit { stage.pulse(at: Displays.shared.point(unit)) }
+        if let unit { stage.pulse(at: Displays.shared.point(unit), held: true) }
+        else if sound { stage.pulse(at: PointerDriver.cursor) }
         if sound, prefs.sound { Sounds.tick() }
     }
 
@@ -311,6 +312,10 @@ import SwiftUI
             guard let self else { return }
             Displays.shared.refresh(spanAll: prefs.allDisplays); stage.rebuild()
         }.store(in: &bag)
+        let nc = NotificationCenter.default
+        nc.publisher(for: NSApplication.didBecomeActiveNotification).sink { [weak self] _ in self?.stage.appActivated(true) }.store(in: &bag)
+        nc.publisher(for: NSApplication.didResignActiveNotification).sink { [weak self] _ in self?.stage.appActivated(false) }.store(in: &bag)
+        nc.publisher(for: NSWindow.willCloseNotification).receive(on: RunLoop.main).sink { [weak self] _ in self?.stage.appActivated(NSApp.isActive) }.store(in: &bag)
         // The camera never stays on while the Mac sleeps or the screen is locked.
         let lock = DistributedNotificationCenter.default()
         Publishers.Merge(ws.publisher(for: NSWorkspace.willSleepNotification), lock.publisher(for: .init("com.apple.screenIsLocked")))
@@ -362,8 +367,8 @@ import SwiftUI
     func quit() { stop(); savePreferences(); analytics.save() }
 }
 
-/// Sends pointer and window intents to the Mac. Used on the camera queue only.
-final class SystemRouter {
+/// Sends pointer and window intents to the Mac. Used on the camera queue only, which is what makes it safe to share.
+final class SystemRouter: @unchecked Sendable {
     let pointer: PointerDriver, windows: WindowControl
     var isOn = false
     init(_ p: PointerDriver, _ w: WindowControl) { pointer = p; windows = w }
