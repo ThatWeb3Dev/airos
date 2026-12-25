@@ -1,0 +1,20 @@
+Executable=/private/tmp/dr/Build/Products/Release/AirOS.app/Contents/MacOS/AirOS
+Identifier=com.airos.app
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20500 size=33838 flags=0x10002(adhoc,runtime) hashes=1047+7 location=embedded
+Signature=adhoc
+Info.plist entries=26
+TeamIdentifier=not set
+Runtime Version=15.5.0
+Sealed Resources version=2 rules=13 files=2
+Internal requirements count=0 size=12
+[Dict]
+	[Key] com.apple.security.automation.apple-events
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.device.camera
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.get-task-allow
+	[Value]
+		[Bool] true

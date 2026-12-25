@@ -1,0 +1,3 @@
+Building with Xcode 26. This takes about a minute.
+
+AirOS 1.2 is installed in /tmp/inst-x.

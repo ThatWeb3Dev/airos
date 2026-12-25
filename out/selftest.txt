@@ -1,0 +1,52 @@
+PASS accessibility 
+PASS hand moves the real cursor wanted 450,354 got 449,353
+PASS pinch clicks once [1] ups 1
+PASS own events are recognisable 
+PASS double pinch double-clicks [1, 2]
+PASS middle pinch right-clicks 1
+PASS held pinch drags 46 drag events, ups 1
+PASS two fingers scroll -317 points
+PASS simple pinch: five clean clicks [1, 1, 1, 1, 1] ups 5 drags 0
+PASS slide keys arrive [124, 121]
+PASS snap left (0.0, 25.0, 512.0, 685.0) in (0.0, 25.0, 1024.0, 686.0)
+PASS snap right (512.0, 25.0, 512.0, 685.0) in (0.0, 25.0, 1024.0, 686.0)
+PASS snap maximize (0.0, 25.0, 1024.0, 685.0) in (0.0, 25.0, 1024.0, 686.0)
+PASS drag a window 0.0 to 120.0
+PASS minimize 
+PASS own events recognised in other apps 96 own, 96 signed, 0 mistaken
+PASS drag AirOS's own window, round 1 250.0 to 340.0
+PASS drag AirOS's own window, round 2 340.0 to 430.0
+PASS drag AirOS's own window, round 3 430.0 to 520.0
+PASS snap AirOS's own window (0.0, 57.0, 512.0, 686.0)
+PASS snap AirOS's own window (512.0, 57.0, 512.0, 686.0)
+PASS snap AirOS's own window (0.0, 57.0, 1024.0, 686.0)
+PASS minimize AirOS's own window 
+PASS volume 0.3099999725818634
+PASS line is corrected 
+PASS export png 60543 bytes, pdf 3722 bytes
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+INFO shortcuts that could not be registered: []
+PHOTO call.png -> call 1.00
+PHOTO fist.png -> fist 1.00
+PHOTO four-stop-back.png -> openPalm 1.00
+PHOTO four-stop.png -> openPalm 1.00
+PHOTO four.png -> four 1.00
+PHOTO grip.png -> middlePinch 0.94
+PHOTO horns.png -> horns 1.00
+PHOTO lShape.png -> lShape 0.52
+PHOTO openPalm.png -> openPalm 1.00
+PHOTO peace-back.png -> peace 0.96
+PHOTO peace.png -> peace 0.58
+PHOTO pinch.png -> pinch 0.94
+PHOTO pinkie.png -> none 0.48
+PHOTO point-side.png -> peace 0.79
+PHOTO point.png -> point 0.89
+PHOTO three-other.png -> none 0.00
+PHOTO three.png -> three 0.73
+PHOTO thumbsDown.png -> thumbsDown 1.00
+PHOTO thumbsUp-photo.jpg -> thumbsUp 0.79
+PHOTO thumbsUp.png -> thumbsUp 1.00
+PHOTO tripod.png -> tripod 0.90
+PHOTO twoFingers-back.png -> twoFingers 1.00
+PHOTO twoFingers.png -> twoFingers 1.00
+DONE

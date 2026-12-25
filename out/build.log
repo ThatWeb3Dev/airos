@@ -1,0 +1,715 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project AirOS.xcodeproj -scheme AirOS -configuration Debug -derivedDataPath /tmp/dd -destination platform=macOS,arch=arm64 build-for-testing
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'AirOSTests' in project 'AirOS' (no dependencies)
+    Target 'AirOS' in project 'AirOS' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 6c6a65f3aa5b3a3deb5af44f173c70f9
+Build description path: /tmp/dd/Build/Intermediates.noindex/XCBuildData/6c6a65f3aa5b3a3deb5af44f173c70f9.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache
+    cd /Users/runner/work/airos/airos/AirOS.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -o /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache
+
+CreateBuildDirectory /tmp/dd/Build/Products
+    cd /Users/runner/work/airos/airos/AirOS.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/airos/airos/AirOS.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS-bcfcd478d56050c312350bf027199465-VFS/all-product-headers.yaml
+    cd /Users/runner/work/airos/airos/AirOS.xcodeproj
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS-bcfcd478d56050c312350bf027199465-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/dd/Build/Products/Debug
+    cd /Users/runner/work/airos/airos/AirOS.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products/Debug
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /Users/runner/work/airos/airos/AirOS.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/empty-AirOSTests.plist (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/empty-AirOSTests.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_const_extract_protocols.json (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftConstValuesFileList (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftFileList (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.LinkFileList (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-OutputFileMap.json (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.hmap (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.DependencyStaticMetadataFileList (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.DependencyMetadataFileList (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-project-headers.hmap (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-own-target-headers.hmap (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-generated-files.hmap (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-target-headers.hmap (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-non-framework-target-headers.hmap (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_const_extract_protocols.json (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftFileList (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftConstValuesFileList (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.LinkFileList (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-OutputFileMap.json (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/Entitlements.plist (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.hmap (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.DependencyStaticMetadataFileList (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.DependencyMetadataFileList (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-project-headers.hmap (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-own-target-headers.hmap (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-generated-files.hmap (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-target-headers.hmap (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-non-framework-target-headers.hmap (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-DebugDylibPath-normal-arm64.txt (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-DebugDylibInstallName-normal-arm64.txt (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    write-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/MacOS (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/MacOS
+
+MkDir /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents
+
+MkDir /tmp/dd/Build/Products/Debug/AirOSTests.xctest (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOSTests.xctest
+
+MkDir /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources
+
+MkDir /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS
+
+MkDir /tmp/dd/Build/Products/Debug/AirOS.app/Contents (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOS.app/Contents
+
+MkDir /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug/AirOS.app
+
+ProcessProductPackaging /Users/runner/work/airos/airos/AirOS/Resources/AirOS.entitlements /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.automation.apple-events" = 1;
+    "com.apple.security.device.camera" = 1;
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility /Users/runner/work/airos/airos/AirOS/Resources/AirOS.entitlements -entitlements -format xml -o /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Info.plist /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/empty-AirOSTests.plist (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-infoPlistUtility /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/empty-AirOSTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -platform macosx -o /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Info.plist
+
+ProcessProductPackagingDER /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent.der (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /usr/bin/derq query -f xml -i /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent -o /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent.der --raw
+
+Ld /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/__preview.dylib normal (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Os -L/tmp/dd/Build/Products/Debug -F/tmp/dd/Build/Products/Debug -install_name @rpath/AirOS.debug.dylib -rdynamic -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_dependency_info.dat -Xlinker -no_adhoc_codesign -o /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/__preview.dylib
+
+MkDir /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/thinned (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/thinned
+
+MkDir /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/unthinned (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /bin/mkdir -p /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/airos/airos/AirOS/Resources/Assets.xcassets (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/airos/airos/AirOS/Resources/Assets.xcassets --compile /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_dependencies --output-partial-info-plist /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 14.0 --platform macosx --bundle-identifier com.airos.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources /Users/runner/work/airos/airos/AirOS/Resources/Assets.xcassets (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/airos/airos/AirOS/Resources/Assets.xcassets --compile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 14.0 --platform macosx
+2026-12-25 18:56:32.809 ibtoold[2619:11785] NSFileCoordinator is doing nothing.
+/* com.apple.actool.compilation-results */
+/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist_thinned
+/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/thinned/AppIcon.icns
+/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/airos/airos/AirOS/Resources/Assets.xcassets (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-linkAssetCatalog --thinned /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/thinned --thinned-dependencies /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist_unthinned --output /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources --plist-output /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources/AppIcon.icns (in target 'AirOS' from project 'AirOS')
+note: Emplaced /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources/Assets.car (in target 'AirOS' from project 'AirOS')
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Info.plist /Users/runner/work/airos/airos/AirOS/Resources/Info.plist (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-infoPlistUtility /Users/runner/work/airos/airos/AirOS/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/dd/Build/Products/Debug/AirOS.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/assetcatalog_generated_info.plist -o /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Info.plist
+
+SwiftDriver AirOSTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AirOSTests -Onone -enforce-exclusivity\=checked @/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos14.0 -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -swift-version 5 -I /tmp/dd/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-Swift.h -working-directory /Users/runner/work/airos/airos -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver AirOS normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AirOS -Onone -enforce-exclusivity\=checked @/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos14.0 -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -swift-version 5 -I /tmp/dd/Build/Products/Debug -F /tmp/dd/Build/Products/Debug -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-Swift.h -working-directory /Users/runner/work/airos/airos -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ AirOSTests (in target 'AirOSTests' from project 'AirOS')
+
+EmitSwiftModule normal arm64 (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 Compiling\ Sim.swift,\ EngineTests.swift,\ Actions.swift,\ Analytics.swift /Users/runner/work/airos/airos/AirOSTests/Sim.swift /Users/runner/work/airos/airos/AirOSTests/EngineTests.swift /Users/runner/work/airos/airos/AirOS/Core/Actions.swift /Users/runner/work/airos/airos/AirOS/Core/Analytics.swift (in target 'AirOSTests' from project 'AirOS')
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOSTests/Sim.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOSTests/EngineTests.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Actions.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Analytics.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 Compiling\ Preferences.swift,\ SyntheticHand.swift,\ Wheel.swift /Users/runner/work/airos/airos/AirOS/Core/Preferences.swift /Users/runner/work/airos/airos/AirOS/Core/SyntheticHand.swift /Users/runner/work/airos/airos/AirOS/Core/Wheel.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Preferences.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/SyntheticHand.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Wheel.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 Compiling\ CustomGestures.swift,\ Detectors.swift,\ Geometry.swift,\ GestureEngine.swift /Users/runner/work/airos/airos/AirOS/Core/CustomGestures.swift /Users/runner/work/airos/airos/AirOS/Core/Detectors.swift /Users/runner/work/airos/airos/AirOS/Core/Geometry.swift /Users/runner/work/airos/airos/AirOS/Core/GestureEngine.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/CustomGestures.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Detectors.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Geometry.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/GestureEngine.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 Compiling\ RealHandTests.swift,\ DrawingTests.swift,\ RealHands.swift,\ PoseTests.swift /Users/runner/work/airos/airos/AirOSTests/RealHandTests.swift /Users/runner/work/airos/airos/AirOSTests/DrawingTests.swift /Users/runner/work/airos/airos/AirOSTests/RealHands.swift /Users/runner/work/airos/airos/AirOSTests/PoseTests.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOSTests/RealHandTests.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOSTests/DrawingTests.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOSTests/RealHands.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOSTests/PoseTests.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ AirOS (in target 'AirOS' from project 'AirOS')
+EmitSwiftModule normal arm64 (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for AirOSTests (in target 'AirOSTests' from project 'AirOS')
+
+SwiftDriver\ Compilation\ Requirements AirOSTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AirOSTests -Onone -enforce-exclusivity\=checked @/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos14.0 -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -swift-version 5 -I /tmp/dd/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-Swift.h -working-directory /Users/runner/work/airos/airos -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Preferences.swift, SyntheticHand.swift, Wheel.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 Compiling\ Hand.swift,\ Ink.swift,\ Pose.swift /Users/runner/work/airos/airos/AirOS/Core/Hand.swift /Users/runner/work/airos/airos/AirOS/Core/Ink.swift /Users/runner/work/airos/airos/AirOS/Core/Pose.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Hand.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Ink.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Pose.swift (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources/AirOSTests-Swift.h /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-Swift.h (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-Swift.h -o /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources/AirOSTests-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling CustomGestures.swift, Detectors.swift, Geometry.swift, GestureEngine.swift (in target 'AirOSTests' from project 'AirOS')
+
+Copy /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/arm64-apple-macos.swiftmodule /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftmodule (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftmodule /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/arm64-apple-macos.swiftdoc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftdoc (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftdoc /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/arm64-apple-macos.abi.json /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.abi.json (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.abi.json /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftsourceinfo (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftsourceinfo /tmp/dd/Build/Products/Debug/AirOSTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ AirOSApp.swift,\ Practice.swift,\ ActionRunner.swift,\ AppModel.swift,\ WheelModel.swift,\ Stage.swift,\ InkModel.swift,\ InkView.swift /Users/runner/work/airos/airos/AirOS/App/AirOSApp.swift /Users/runner/work/airos/airos/AirOS/App/Practice.swift /Users/runner/work/airos/airos/AirOS/App/ActionRunner.swift /Users/runner/work/airos/airos/AirOS/App/AppModel.swift /Users/runner/work/airos/airos/AirOS/Stage/WheelModel.swift /Users/runner/work/airos/airos/AirOS/Stage/Stage.swift /Users/runner/work/airos/airos/AirOS/Stage/InkModel.swift /Users/runner/work/airos/airos/AirOS/Stage/InkView.swift (in target 'AirOS' from project 'AirOS')
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/App/AirOSApp.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/App/Practice.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/App/ActionRunner.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/App/AppModel.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Stage/WheelModel.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Stage/Stage.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Stage/InkModel.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Stage/InkView.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 Compiling\ Pipeline.swift,\ HandTracker.swift,\ Ink.swift,\ CameraStage.swift,\ Local.swift,\ ModePages.swift,\ Onboarding.swift,\ OtherPages.swift,\ RootView.swift /Users/runner/work/airos/airos/AirOS/Tracking/Pipeline.swift /Users/runner/work/airos/airos/AirOS/Tracking/HandTracker.swift /Users/runner/work/airos/airos/AirOS/Core/Ink.swift /Users/runner/work/airos/airos/AirOS/UI/CameraStage.swift /Users/runner/work/airos/airos/AirOS/UI/Local.swift /Users/runner/work/airos/airos/AirOS/UI/ModePages.swift /Users/runner/work/airos/airos/AirOS/UI/Onboarding.swift /Users/runner/work/airos/airos/AirOS/UI/OtherPages.swift /Users/runner/work/airos/airos/AirOS/UI/RootView.swift (in target 'AirOS' from project 'AirOS')
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Tracking/Pipeline.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Tracking/HandTracker.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Ink.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/CameraStage.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/Local.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/ModePages.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/Onboarding.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/OtherPages.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/RootView.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling RealHandTests.swift, DrawingTests.swift, RealHands.swift, PoseTests.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 Compiling\ SelfTest.swift,\ Actions.swift,\ Analytics.swift,\ CustomGestures.swift,\ Detectors.swift,\ Geometry.swift,\ GestureEngine.swift,\ Hand.swift,\ CameraController.swift /Users/runner/work/airos/airos/AirOS/App/SelfTest.swift /Users/runner/work/airos/airos/AirOS/Core/Actions.swift /Users/runner/work/airos/airos/AirOS/Core/Analytics.swift /Users/runner/work/airos/airos/AirOS/Core/CustomGestures.swift /Users/runner/work/airos/airos/AirOS/Core/Detectors.swift /Users/runner/work/airos/airos/AirOS/Core/Geometry.swift /Users/runner/work/airos/airos/AirOS/Core/GestureEngine.swift /Users/runner/work/airos/airos/AirOS/Core/Hand.swift /Users/runner/work/airos/airos/AirOS/Tracking/CameraController.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/App/SelfTest.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Actions.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Analytics.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/CustomGestures.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Detectors.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Geometry.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/GestureEngine.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Hand.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Tracking/CameraController.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Sim.swift, EngineTests.swift, Actions.swift, Analytics.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftCompile normal arm64 Compiling\ Permissions.swift,\ MediaControl.swift,\ WindowControl.swift,\ HotKeyCenter.swift,\ PointerDriver.swift,\ Displays.swift,\ AnalyticsStore.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/airos/airos/AirOS/System/Permissions.swift /Users/runner/work/airos/airos/AirOS/System/MediaControl.swift /Users/runner/work/airos/airos/AirOS/System/WindowControl.swift /Users/runner/work/airos/airos/AirOS/System/HotKeyCenter.swift /Users/runner/work/airos/airos/AirOS/System/PointerDriver.swift /Users/runner/work/airos/airos/AirOS/System/Displays.swift /Users/runner/work/airos/airos/AirOS/App/AnalyticsStore.swift /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/System/Permissions.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/System/MediaControl.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/System/WindowControl.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/System/HotKeyCenter.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/System/PointerDriver.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/System/Displays.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/App/AnalyticsStore.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Hand.swift, Ink.swift, Pose.swift (in target 'AirOSTests' from project 'AirOS')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for AirOS (in target 'AirOS' from project 'AirOS')
+
+SwiftDriver\ Compilation AirOSTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AirOSTests -Onone -enforce-exclusivity\=checked @/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos14.0 -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -swift-version 5 -I /tmp/dd/Build/Products/Debug -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests-Swift.h -working-directory /Users/runner/work/airos/airos -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements AirOS normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AirOS -Onone -enforce-exclusivity\=checked @/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos14.0 -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -swift-version 5 -I /tmp/dd/Build/Products/Debug -F /tmp/dd/Build/Products/Debug -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-Swift.h -working-directory /Users/runner/work/airos/airos -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ ShortcutField.swift,\ StageView.swift,\ StudioPage.swift,\ Theme.swift,\ Pose.swift,\ Preferences.swift,\ SyntheticHand.swift,\ Wheel.swift /Users/runner/work/airos/airos/AirOS/UI/ShortcutField.swift /Users/runner/work/airos/airos/AirOS/UI/StageView.swift /Users/runner/work/airos/airos/AirOS/UI/StudioPage.swift /Users/runner/work/airos/airos/AirOS/UI/Theme.swift /Users/runner/work/airos/airos/AirOS/Core/Pose.swift /Users/runner/work/airos/airos/AirOS/Core/Preferences.swift /Users/runner/work/airos/airos/AirOS/Core/SyntheticHand.swift /Users/runner/work/airos/airos/AirOS/Core/Wheel.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/ShortcutField.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/StageView.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/StudioPage.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/UI/Theme.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Pose.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Preferences.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/SyntheticHand.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/airos/airos/AirOS/Core/Wheel.swift (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/AirOS-Swift.h /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-Swift.h (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-Swift.h -o /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/AirOS-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling Permissions.swift, MediaControl.swift, WindowControl.swift, HotKeyCenter.swift, PointerDriver.swift, Displays.swift, AnalyticsStore.swift, GeneratedAssetSymbols.swift (in target 'AirOS' from project 'AirOS')
+
+Copy /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/arm64-apple-macos.swiftmodule /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftmodule (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftmodule /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/arm64-apple-macos.swiftdoc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftdoc (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftdoc /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/arm64-apple-macos.abi.json /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.abi.json (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.abi.json /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftsourceinfo (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftsourceinfo /tmp/dd/Build/Products/Debug/AirOS.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Ld /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/MacOS/AirOSTests normal (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Os -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/dd/Build/Products/Debug -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/dd/Build/Products/Debug -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_lto.o -rdynamic -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.swiftmodule -framework XCTest -lXCTestSwiftSupport -Xlinker -no_adhoc_codesign -o /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/MacOS/AirOSTests
+
+ExtractAppIntentsMetadata (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name AirOSTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.airos.app.tests --output /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/MacOS/AirOSTests --dependency-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/AirOSTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/Objects-normal/arm64/AirOSTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 18:56:44.513 appintentsmetadataprocessor[2821:12487] Starting appintentsmetadataprocessor export
+2026-12-25 18:56:44.515 appintentsmetadataprocessor[2821:12487] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug/AirOSTests.xctest (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/MacOS/AirOSTests --scan-folder /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Frameworks --scan-folder /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/PlugIns --scan-folder /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Library/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Extensions --platform macosx --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug/AirOSTests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOSTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+CodeSign /tmp/dd/Build/Products/Debug/AirOSTests.xctest (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/dd/Build/Products/Debug/AirOSTests.xctest
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug/AirOSTests.xctest (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug/AirOSTests.xctest
+
+Touch /tmp/dd/Build/Products/Debug/AirOSTests.xctest (in target 'AirOSTests' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug/AirOSTests.xctest
+
+SwiftDriverJobDiscovery normal arm64 Compiling AirOSApp.swift, Practice.swift, ActionRunner.swift, AppModel.swift, WheelModel.swift, Stage.swift, InkModel.swift, InkView.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ShortcutField.swift, StageView.swift, StudioPage.swift, Theme.swift, Pose.swift, Preferences.swift, SyntheticHand.swift, Wheel.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SelfTest.swift, Actions.swift, Analytics.swift, CustomGestures.swift, Detectors.swift, Geometry.swift, GestureEngine.swift, Hand.swift, CameraController.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Pipeline.swift, HandTracker.swift, Ink.swift, CameraStage.swift, Local.swift, ModePages.swift, Onboarding.swift, OtherPages.swift, RootView.swift (in target 'AirOS' from project 'AirOS')
+
+SwiftDriver\ Compilation AirOS normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AirOS -Onone -enforce-exclusivity\=checked @/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -target arm64-apple-macos14.0 -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -swift-version 5 -I /tmp/dd/Build/Products/Debug -F /tmp/dd/Build/Products/Debug -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/macosx15.5-24F74-a403186ba963133a54a0e0cacd566b0b.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS-Swift.h -working-directory /Users/runner/work/airos/airos -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib normal (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Os -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/tmp/dd/Build/Products/Debug -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/tmp/dd/Build/Products/Debug -filelist /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.LinkFileList -install_name @rpath/AirOS.debug.dylib -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_lto.o -rdynamic -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-ExecutorLinkFileList-normal-arm64.txt (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    construct-stub-executor-link-file-list /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'AirOS' from project 'AirOS')
+
+Ld /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS normal (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Os -L/tmp/dd/Build/Products/Debug -F/tmp/dd/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS-ExecutorLinkFileList-normal-arm64.txt /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib --scan-folder /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Frameworks --scan-folder /tmp/dd/Build/Products/Debug/AirOS.app/Contents/PlugIns --scan-folder /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Library/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name AirOS --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.airos.app --output /tmp/dd/Build/Products/Debug/AirOS.app/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS --dependency-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/Objects-normal/arm64/AirOS.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 18:56:47.618 appintentsmetadataprocessor[2832:12583] Starting appintentsmetadataprocessor export
+2026-12-25 18:56:47.619 appintentsmetadataprocessor[2832:12583] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CodeSign /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/AirOS.debug.dylib
+
+CodeSign /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/__preview.dylib (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/dd/Build/Products/Debug/AirOS.app/Contents/MacOS/__preview.dylib
+
+CodeSign /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /tmp/dd/Build/Intermediates.noindex/AirOS.build/Debug/AirOS.build/AirOS.app.xcent --timestamp\=none --generate-entitlement-der /tmp/dd/Build/Products/Debug/AirOS.app
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug/AirOS.app
+
+Validate /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    builtin-validationUtility /tmp/dd/Build/Products/Debug/AirOS.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug/AirOS.app
+
+RegisterWithLaunchServices /tmp/dd/Build/Products/Debug/AirOS.app (in target 'AirOS' from project 'AirOS')
+    cd /Users/runner/work/airos/airos
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /tmp/dd/Build/Products/Debug/AirOS.app
+
+note: Disabling hardened runtime with ad-hoc codesigning. (in target 'AirOS' from project 'AirOS')
+** TEST BUILD SUCCEEDED **
+

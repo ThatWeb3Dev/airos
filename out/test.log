@@ -1,0 +1,157 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project AirOS.xcodeproj -scheme AirOS -derivedDataPath /tmp/dd -destination platform=macOS,arch=arm64 test-without-building
+
+Test Suite 'All tests' started at 2026-12-25 18:56:50.407.
+Test Suite 'AirOSTests.xctest' started at 2026-12-25 18:56:50.407.
+Test Suite 'DrawingTests' started at 2026-12-25 18:56:50.408.
+Test Case '-[AirOSTests.DrawingTests testAnalytics]' started.
+Test Case '-[AirOSTests.DrawingTests testAnalytics]' passed (0.002 seconds).
+Test Case '-[AirOSTests.DrawingTests testArrow]' started.
+Test Case '-[AirOSTests.DrawingTests testArrow]' passed (0.002 seconds).
+Test Case '-[AirOSTests.DrawingTests testCalibration]' started.
+Test Case '-[AirOSTests.DrawingTests testCalibration]' passed (0.001 seconds).
+Test Case '-[AirOSTests.DrawingTests testClosedShapes]' started.
+Test Case '-[AirOSTests.DrawingTests testClosedShapes]' passed (0.004 seconds).
+Test Case '-[AirOSTests.DrawingTests testHandwritingIsLeftAlone]' started.
+Test Case '-[AirOSTests.DrawingTests testHandwritingIsLeftAlone]' passed (0.001 seconds).
+Test Case '-[AirOSTests.DrawingTests testLine]' started.
+Test Case '-[AirOSTests.DrawingTests testLine]' passed (0.001 seconds).
+Test Case '-[AirOSTests.DrawingTests testPreferencesSurviveARoundTripAndMissingKeys]' started.
+Test Case '-[AirOSTests.DrawingTests testPreferencesSurviveARoundTripAndMissingKeys]' passed (0.004 seconds).
+Test Case '-[AirOSTests.DrawingTests testUndoRedoEraseClear]' started.
+Test Case '-[AirOSTests.DrawingTests testUndoRedoEraseClear]' passed (0.001 seconds).
+Test Suite 'DrawingTests' passed at 2026-12-25 18:56:50.425.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Suite 'EngineTests' started at 2026-12-25 18:56:50.425.
+Test Case '-[AirOSTests.EngineTests testAnswersNeedADeliberateThumb]' started.
+Test Case '-[AirOSTests.EngineTests testAnswersNeedADeliberateThumb]' passed (0.004 seconds).
+Test Case '-[AirOSTests.EngineTests testAShortOrMovingFistDoesNotToggle]' started.
+Test Case '-[AirOSTests.EngineTests testAShortOrMovingFistDoesNotToggle]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testBindingPriorityAndReservedPoses]' started.
+Test Case '-[AirOSTests.EngineTests testBindingPriorityAndReservedPoses]' passed (0.001 seconds).
+Test Case '-[AirOSTests.EngineTests testChangingModeMidStrokeEndsTheStroke]' started.
+Test Case '-[AirOSTests.EngineTests testChangingModeMidStrokeEndsTheStroke]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testClosingTheHandNeverClicks]' started.
+Test Case '-[AirOSTests.EngineTests testClosingTheHandNeverClicks]' passed (0.043 seconds).
+Test Case '-[AirOSTests.EngineTests testCustomGestureFiresOncePerHold]' started.
+Test Case '-[AirOSTests.EngineTests testCustomGestureFiresOncePerHold]' passed (0.011 seconds).
+Test Case '-[AirOSTests.EngineTests testDefaultBindingsNeverUseReservedPoses]' started.
+Test Case '-[AirOSTests.EngineTests testDefaultBindingsNeverUseReservedPoses]' passed (0.000 seconds).
+Test Case '-[AirOSTests.EngineTests testDoublePinchIsADoubleClick]' started.
+Test Case '-[AirOSTests.EngineTests testDoublePinchIsADoubleClick]' passed (0.004 seconds).
+Test Case '-[AirOSTests.EngineTests testDrawingErasingAndBrushMenu]' started.
+Test Case '-[AirOSTests.EngineTests testDrawingErasingAndBrushMenu]' passed (0.008 seconds).
+Test Case '-[AirOSTests.EngineTests testEasyClickIsComplete]' started.
+Test Case '-[AirOSTests.EngineTests testEasyClickIsComplete]' passed (0.002 seconds).
+Test Case '-[AirOSTests.EngineTests testEasyClickSurvivesADriftingHandAndLandsOnTarget]' started.
+Test Case '-[AirOSTests.EngineTests testEasyClickSurvivesADriftingHandAndLandsOnTarget]' passed (0.037 seconds).
+Test Case '-[AirOSTests.EngineTests testEasyDoubleClickAndTwoClicks]' started.
+Test Case '-[AirOSTests.EngineTests testEasyDoubleClickAndTwoClicks]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testEasyDrag]' started.
+Test Case '-[AirOSTests.EngineTests testEasyDrag]' passed (0.004 seconds).
+Test Case '-[AirOSTests.EngineTests testEngineIsFast]' started.
+Test Case '-[AirOSTests.EngineTests testEngineIsFast]' passed (0.235 seconds).
+Test Case '-[AirOSTests.EngineTests testFasterHandsScrollFurther]' started.
+Test Case '-[AirOSTests.EngineTests testFasterHandsScrollFurther]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testFistTogglesControlOnceAndStandbyIgnoresGestures]' started.
+Test Case '-[AirOSTests.EngineTests testFistTogglesControlOnceAndStandbyIgnoresGestures]' passed (0.008 seconds).
+Test Case '-[AirOSTests.EngineTests testHeldPinchDrags]' started.
+Test Case '-[AirOSTests.EngineTests testHeldPinchDrags]' passed (0.004 seconds).
+Test Case '-[AirOSTests.EngineTests testHoldingStillClicksOnlyWhenSwitchedOn]' started.
+Test Case '-[AirOSTests.EngineTests testHoldingStillClicksOnlyWhenSwitchedOn]' passed (0.021 seconds).
+Test Case '-[AirOSTests.EngineTests testHorizontalScroll]' started.
+Test Case '-[AirOSTests.EngineTests testHorizontalScroll]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testLosingTheHandReleasesTheButton]' started.
+Test Case '-[AirOSTests.EngineTests testLosingTheHandReleasesTheButton]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testLowConfidencePausesEverything]' started.
+Test Case '-[AirOSTests.EngineTests testLowConfidencePausesEverything]' passed (0.002 seconds).
+Test Case '-[AirOSTests.EngineTests testMediaVolumeBrightnessPlaybackAndPlay]' started.
+Test Case '-[AirOSTests.EngineTests testMediaVolumeBrightnessPlaybackAndPlay]' passed (0.018 seconds).
+Test Case '-[AirOSTests.EngineTests testMiddlePinchIsARightClick]' started.
+Test Case '-[AirOSTests.EngineTests testMiddlePinchIsARightClick]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testOneMissingFrameDoesNotBreakADrag]' started.
+Test Case '-[AirOSTests.EngineTests testOneMissingFrameDoesNotBreakADrag]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testOpenPalmPausesThePointer]' started.
+Test Case '-[AirOSTests.EngineTests testOpenPalmPausesThePointer]' passed (0.004 seconds).
+Test Case '-[AirOSTests.EngineTests testPinchClicksExactlyOnceAndDoesNotNudgeThePointer]' started.
+Test Case '-[AirOSTests.EngineTests testPinchClicksExactlyOnceAndDoesNotNudgeThePointer]' passed (0.004 seconds).
+Test Case '-[AirOSTests.EngineTests testPointMovesThePointer]' started.
+Test Case '-[AirOSTests.EngineTests testPointMovesThePointer]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testPrecisionModeSlowsThePointer]' started.
+Test Case '-[AirOSTests.EngineTests testPrecisionModeSlowsThePointer]' passed (0.006 seconds).
+Test Case '-[AirOSTests.EngineTests testPresentationLaserInkAndErase]' started.
+Test Case '-[AirOSTests.EngineTests testPresentationLaserInkAndErase]' passed (0.006 seconds).
+Test Case '-[AirOSTests.EngineTests testRecordedGestureMatchesItselfAndNotOthers]' started.
+Test Case '-[AirOSTests.EngineTests testRecordedGestureMatchesItselfAndNotOthers]' passed (0.006 seconds).
+Test Case '-[AirOSTests.EngineTests testRestingHandDoesNothing]' started.
+Test Case '-[AirOSTests.EngineTests testRestingHandDoesNothing]' passed (0.051 seconds).
+Test Case '-[AirOSTests.EngineTests testSimpleIgnoresEverythingElse]' started.
+Test Case '-[AirOSTests.EngineTests testSimpleIgnoresEverythingElse]' passed (0.031 seconds).
+Test Case '-[AirOSTests.EngineTests testSimpleOneFingerMovesCalmly]' started.
+Test Case '-[AirOSTests.EngineTests testSimpleOneFingerMovesCalmly]' passed (0.006 seconds).
+Test Case '-[AirOSTests.EngineTests testSimplePinchClicksWithOtherFingersOpenOrClosed]' started.
+Test Case '-[AirOSTests.EngineTests testSimplePinchClicksWithOtherFingersOpenOrClosed]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testSimpleWaveScrollsOneWayAndIgnoresTheReturn]' started.
+Test Case '-[AirOSTests.EngineTests testSimpleWaveScrollsOneWayAndIgnoresTheReturn]' passed (0.029 seconds).
+Test Case '-[AirOSTests.EngineTests testSimpleWithRealHands]' started.
+Test Case '-[AirOSTests.EngineTests testSimpleWithRealHands]' passed (0.052 seconds).
+Test Case '-[AirOSTests.EngineTests testSlowMovementIsNotASwipe]' started.
+Test Case '-[AirOSTests.EngineTests testSlowMovementIsNotASwipe]' passed (0.006 seconds).
+Test Case '-[AirOSTests.EngineTests testSpreadingZoomsInAndClosingZoomsOutWithoutClicking]' started.
+Test Case '-[AirOSTests.EngineTests testSpreadingZoomsInAndClosingZoomsOutWithoutClicking]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testSwipeRightAdvancesOneSlideAndTheReturnStrokeDoesNothing]' started.
+Test Case '-[AirOSTests.EngineTests testSwipeRightAdvancesOneSlideAndTheReturnStrokeDoesNothing]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testThreeFingerSwipeIsDifferentFromAnOpenSwipe]' started.
+Test Case '-[AirOSTests.EngineTests testThreeFingerSwipeIsDifferentFromAnOpenSwipe]' passed (0.002 seconds).
+Test Case '-[AirOSTests.EngineTests testTrackpadStyleContinuesWhereItLeftOff]' started.
+Test Case '-[AirOSTests.EngineTests testTrackpadStyleContinuesWhereItLeftOff]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testTwoFingersScrollAndStopWithTheHand]' started.
+Test Case '-[AirOSTests.EngineTests testTwoFingersScrollAndStopWithTheHand]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testTwoHandZoom]' started.
+Test Case '-[AirOSTests.EngineTests testTwoHandZoom]' passed (0.003 seconds).
+Test Case '-[AirOSTests.EngineTests testTwoSlowPinchesAreTwoSingleClicks]' started.
+Test Case '-[AirOSTests.EngineTests testTwoSlowPinchesAreTwoSingleClicks]' passed (0.006 seconds).
+Test Case '-[AirOSTests.EngineTests testWheelOpensSelectsOnceAndDoesNotClickThrough]' started.
+Test Case '-[AirOSTests.EngineTests testWheelOpensSelectsOnceAndDoesNotClickThrough]' passed (0.005 seconds).
+Test Case '-[AirOSTests.EngineTests testWheelSlices]' started.
+Test Case '-[AirOSTests.EngineTests testWheelSlices]' passed (0.001 seconds).
+Test Case '-[AirOSTests.EngineTests testWindowModeClicksOnATapAndGrabsOnADrag]' started.
+Test Case '-[AirOSTests.EngineTests testWindowModeClicksOnATapAndGrabsOnADrag]' passed (0.006 seconds).
+Test Suite 'EngineTests' passed at 2026-12-25 18:56:51.118.
+	 Executed 47 tests, with 0 failures (0 unexpected) in 0.686 (0.693) seconds
+Test Suite 'PoseTests' started at 2026-12-25 18:56:51.118.
+Test Case '-[AirOSTests.PoseTests testEveryPoseIsRecognisedForBothHandsAtSeveralSizesAndTilts]' started.
+Test Case '-[AirOSTests.PoseTests testEveryPoseIsRecognisedForBothHandsAtSeveralSizesAndTilts]' passed (0.008 seconds).
+Test Case '-[AirOSTests.PoseTests testFistIsNeverAPinch]' started.
+Test Case '-[AirOSTests.PoseTests testFistIsNeverAPinch]' passed (0.001 seconds).
+Test Case '-[AirOSTests.PoseTests testHalfClosedHandIsNotAConfidentGesture]' started.
+Test Case '-[AirOSTests.PoseTests testHalfClosedHandIsNotAConfidentGesture]' passed (0.001 seconds).
+Test Case '-[AirOSTests.PoseTests testJitterFilter]' started.
+Test Case '-[AirOSTests.PoseTests testJitterFilter]' passed (0.001 seconds).
+Test Case '-[AirOSTests.PoseTests testNormalisedShapeIgnoresPositionSizeAndSide]' started.
+Test Case '-[AirOSTests.PoseTests testNormalisedShapeIgnoresPositionSizeAndSide]' passed (0.001 seconds).
+Test Case '-[AirOSTests.PoseTests testPalmOrientation]' started.
+Test Case '-[AirOSTests.PoseTests testPalmOrientation]' passed (0.001 seconds).
+Test Suite 'PoseTests' passed at 2026-12-25 18:56:51.131.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Suite 'RealHandTests' started at 2026-12-25 18:56:51.131.
+Test Case '-[AirOSTests.RealHandTests testOnlyTheRealPinchClicks]' started.
+Test Case '-[AirOSTests.RealHandTests testOnlyTheRealPinchClicks]' passed (0.019 seconds).
+Test Case '-[AirOSTests.RealHandTests testPhotosOfRealHands]' started.
+Test Case '-[AirOSTests.RealHandTests testPhotosOfRealHands]' passed (0.003 seconds).
+Test Suite 'RealHandTests' passed at 2026-12-25 18:56:51.153.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'AirOSTests.xctest' passed at 2026-12-25 18:56:51.153.
+	 Executed 63 tests, with 0 failures (0 unexpected) in 0.735 (0.746) seconds
+Test Suite 'All tests' passed at 2026-12-25 18:56:51.153.
+	 Executed 63 tests, with 0 failures (0 unexpected) in 0.735 (0.746) seconds
+2026-12-25 18:56:51.453 xcodebuild[2846:12724] [MT] IDETestOperationsObserverDebug: 2.926 elapsed -- Testing started completed.
+2026-12-25 18:56:51.453 xcodebuild[2846:12724] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 18:56:51.453 xcodebuild[2846:12724] [MT] IDETestOperationsObserverDebug: 2.926 sec, +2.926 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-AirOS-2026.12.25_18-56-48-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

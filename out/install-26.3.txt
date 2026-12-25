@@ -1,0 +1,23 @@
+Building with the command line tools. This takes about a minute.
+
+AirOS 1.2 is installed in /tmp/inst-26.3.
+AirOS.app
+
+/tmp/inst-26.3/AirOS.app:
+Contents
+
+/tmp/inst-26.3/AirOS.app/Contents:
+_CodeSignature
+Info.plist
+MacOS
+Resources
+
+/tmp/inst-26.3/AirOS.app/Contents/_CodeSignature:
+CodeResources
+
+/tmp/inst-26.3/AirOS.app/Contents/MacOS:
+AirOS
+
+/tmp/inst-26.3/AirOS.app/Contents/Resources:
+AppIcon.icns
+RUNS

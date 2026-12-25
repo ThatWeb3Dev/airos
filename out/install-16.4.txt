@@ -1,0 +1,3 @@
+Building with the command line tools. This takes about a minute.
+
+AirOS 1.2 is installed in /tmp/inst-16.4.
