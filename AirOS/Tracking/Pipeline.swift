@@ -37,7 +37,7 @@ final class Pipeline {
         guard begin - lastRun >= 1 / rate * 0.8 else { return }
         lastRun = begin
 
-        let found = (try? tracker.hands(in: buffer)) ?? ([], 16 / 9)
+        let found = (try? tracker.hands(in: buffer)) ?? (hands: [], aspect: 16 / 9)
         let tracked = CACurrentMediaTime()
         if !found.hands.isEmpty { lastHand = tracked }
 

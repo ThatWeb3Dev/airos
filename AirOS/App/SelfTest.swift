@@ -83,7 +83,7 @@ import SwiftUI
         log(probe.keys == [Keyboard.right, Keyboard.pageDown], "slide keys arrive", "\(probe.keys)")
 
         // Windows of another app, through Accessibility
-        NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: "/System/Applications/TextEdit.app"), configuration: .init()); await wait(4)
+        NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: "/System/Applications/TextEdit.app"), configuration: .init(), completionHandler: nil); await wait(4)
         if let app = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.TextEdit").first {
             window.orderOut(nil)
             m.windows.activate(app); await wait(0.8)
