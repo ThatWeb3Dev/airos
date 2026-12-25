@@ -65,9 +65,10 @@ struct SyntheticHand {
             bring(.thumb, to: target, amount); bring(finger, to: target, amount)
         }
         if let gap = tripodGap {
-            let mid = CGPoint(x: -0.42, y: -1.4)
-            bring(.index, to: mid + CGPoint(x: -0.04, y: -gap / 2), 1); bring(.middle, to: mid + CGPoint(x: 0.06, y: -gap / 2), 1)
-            bring(.thumb, to: mid + CGPoint(x: 0, y: gap / 2), 1)
+            // The thumb and the two fingers close towards a point beside the index finger.
+            let mid = CGPoint(x: -0.75, y: -1.25), half = CGPoint(x: 0.61, y: -0.79) * (gap / 2)
+            bring(.index, to: mid + half + CGPoint(x: -0.05, y: 0), 1); bring(.middle, to: mid + half + CGPoint(x: 0.05, y: 0), 1)
+            bring(.thumb, to: mid - half, 1)
         }
         let flip: CGFloat = side == .right ? 1 : -1
         p = p.map { q in
