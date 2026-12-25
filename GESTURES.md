@@ -7,7 +7,7 @@ Show your palm to the camera, 40 to 80 cm away. A loose, half-open hand does not
 | Gesture | Result |
 |---|---|
 | Hold a still fist for 0.7 s (1.6 s in Presentation and Draw) | Control on or off |
-| Hold up index and little finger ("horns") for 0.5 s | Open the command wheel |
+| Hold up index and little finger (rock sign) for 0.5 s | Open the command wheel |
 | In the wheel: move your index finger, then pinch | Choose and run |
 | In the wheel: hold an open hand | Close |
 | Thumbs up or thumbs down, when AirOS asks | Confirm or cancel a sensitive action |

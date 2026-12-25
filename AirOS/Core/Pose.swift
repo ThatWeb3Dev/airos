@@ -19,7 +19,7 @@ enum Pose: String, Codable, CaseIterable, Identifiable {
         case .thumbsDown: "Thumbs down"
         case .lShape: "L shape"
         case .tripod: "Thumb and two fingers"
-        case .horns: "Horns"
+        case .horns: "Rock sign"
         case .call: "Call sign"
         case .pinch: "Pinch"
         case .middlePinch: "Middle pinch"
