@@ -1,13 +1,17 @@
 import AppKit
 import ApplicationServices
 
-/// Moves and changes other apps' windows through the Accessibility API.
-/// Calls run on their own queue, because an unresponsive app can make them slow.
+/// Moves and changes windows. Other apps' windows are reached through the Accessibility API on a queue of
+/// their own, because an unresponsive app can make those calls slow. AirOS's own windows must never be
+/// touched that way: Accessibility calls into the same process run AppKit on the calling thread, which
+/// freezes or crashes the app. They are changed directly, on the main thread.
 final class WindowControl {
     enum Place { case left, right, full }
+    enum Target { case other(AXUIElement), own(NSWindow) }
     private let queue = DispatchQueue(label: "airos.windows", qos: .userInteractive)
-    private var held: (window: AXUIElement, offset: CGPoint)?
+    private var held: (window: Target, offset: CGPoint)?
     private var newest = CGPoint.zero, moving = false
+    private let me = ProcessInfo.processInfo.processIdentifier
 
     // MARK: Dragging
 
@@ -53,22 +57,36 @@ final class WindowControl {
         }
     }
     func minimize(done: @escaping (Bool) -> Void) {
-        command(done) { AXUIElementSetAttributeValue($0, kAXMinimizedAttribute as CFString, kCFBooleanTrue) == .success }
+        command(done) { w in
+            switch w {
+            case .own(let n): return self.onMain { n.miniaturize(nil); return true }
+            case .other(let e): return AXUIElementSetAttributeValue(e, kAXMinimizedAttribute as CFString, kCFBooleanTrue) == .success
+            }
+        }
     }
     func close(done: @escaping (Bool) -> Void) {
         command(done) { w in
-            guard let b: AXUIElement = self.get(w, kAXCloseButtonAttribute) else { return false }
-            return AXUIElementPerformAction(b, kAXPressAction as CFString) == .success
+            switch w {
+            case .own(let n): return self.onMain { n.performClose(nil); return true }
+            case .other(let e):
+                guard let b: AXUIElement = self.get(e, kAXCloseButtonAttribute) else { return false }
+                return AXUIElementPerformAction(b, kAXPressAction as CFString) == .success
+            }
         }
     }
-    private func command(_ done: @escaping (Bool) -> Void, _ body: @escaping (AXUIElement) -> Bool) {
+    /// Runs `body` with the front window. Call from the main thread.
+    private func command(_ done: @escaping (Bool) -> Void, _ body: @escaping (Target) -> Bool) {
         let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        let mine = pid == me ? NSApp.windows.first { $0.isVisible && $0.canBecomeMain } : nil
         queue.async {
             var ok = false
-            if let pid, let w: AXUIElement = self.get(self.app(pid), kAXFocusedWindowAttribute) { ok = body(w) }
+            if let mine { ok = body(.own(mine)) }
+            else if let pid, pid != self.me, let w: AXUIElement = self.get(self.app(pid), kAXFocusedWindowAttribute) { ok = body(.other(w)) }
             DispatchQueue.main.async { done(ok) }
         }
     }
+    /// Only called on the window queue. The main thread never waits for that queue, so this cannot deadlock.
+    private func onMain<T>(_ f: @MainActor () -> T) -> T { DispatchQueue.main.sync { MainActor.assumeIsolated(f) } }
 
     // MARK: Accessibility helpers
 
@@ -81,14 +99,30 @@ final class WindowControl {
         if T.self == AXUIElement.self { return CFGetTypeID(v) == AXUIElementGetTypeID() ? (v as! T) : nil }
         return v as? T
     }
-    func window(at p: CGPoint) -> AXUIElement? {
-        let system = AXUIElementCreateSystemWide(); AXUIElementSetMessagingTimeout(system, 0.4)
-        var e: AXUIElement?
-        guard AXUIElementCopyElementAtPosition(system, Float(p.x), Float(p.y), &e) == .success, let e else { return nil }
-        if let role: String = get(e, kAXRoleAttribute), role == kAXWindowRole { return e }
-        return get(e, kAXWindowAttribute)
+    /// The normal window under a point. AirOS's overlay floats above everything, so the window list is
+    /// searched for ordinary windows only, and Accessibility is then asked about that one app.
+    func window(at p: CGPoint) -> Target? {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+        for w in list {
+            guard w[kCGWindowLayer as String] as? Int == 0, let pid = w[kCGWindowOwnerPID as String] as? pid_t,
+                  let b = w[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: b), r.contains(p) else { continue }
+            if pid == me {
+                let n = w[kCGWindowNumber as String] as? Int ?? 0
+                return onMain { NSApp.window(withWindowNumber: n) }.map { .own($0) }
+            }
+            var e: AXUIElement?
+            guard AXUIElementCopyElementAtPosition(app(pid), Float(p.x), Float(p.y), &e) == .success, let e else { return nil }
+            if let role: String = get(e, kAXRoleAttribute), role == kAXWindowRole { return .other(e) }
+            let found: AXUIElement? = get(e, kAXWindowAttribute)
+            return found.map { .other($0) }
+        }
+        return nil
     }
-    func frame(_ w: AXUIElement) -> CGRect? {
+    func frame(_ t: Target) -> CGRect? {
+        guard case .other(let w) = t else {
+            guard case .own(let n) = t else { return nil }
+            return onMain { CGRect(x: n.frame.minX, y: (NSScreen.screens.first?.frame.height ?? 0) - n.frame.maxY, width: n.frame.width, height: n.frame.height) }
+        }
         var pos: CFTypeRef?, size: CFTypeRef?, p = CGPoint.zero, s = CGSize.zero
         guard AXUIElementCopyAttributeValue(w, kAXPositionAttribute as CFString, &pos) == .success,
               AXUIElementCopyAttributeValue(w, kAXSizeAttribute as CFString, &size) == .success,
@@ -96,17 +130,30 @@ final class WindowControl {
               AXValueGetValue(pos as! AXValue, .cgPoint, &p), AXValueGetValue(size as! AXValue, .cgSize, &s) else { return nil }
         return CGRect(origin: p, size: s)
     }
-    @discardableResult private func set(_ w: AXUIElement, origin: CGPoint) -> Bool {
-        var p = origin
-        guard let v = AXValueCreate(.cgPoint, &p) else { return false }
-        return AXUIElementSetAttributeValue(w, kAXPositionAttribute as CFString, v) == .success
+    @discardableResult private func set(_ t: Target, origin: CGPoint) -> Bool {
+        switch t {
+        case .own(let n): return onMain { n.setFrameTopLeftPoint(CGPoint(x: origin.x, y: (NSScreen.screens.first?.frame.height ?? 0) - origin.y)); return true }
+        case .other(let w):
+            var p = origin
+            guard let v = AXValueCreate(.cgPoint, &p) else { return false }
+            return AXUIElementSetAttributeValue(w, kAXPositionAttribute as CFString, v) == .success
+        }
     }
-    @discardableResult private func set(_ w: AXUIElement, size: CGSize) -> Bool {
-        var s = size
-        guard let v = AXValueCreate(.cgSize, &s) else { return false }
-        return AXUIElementSetAttributeValue(w, kAXSizeAttribute as CFString, v) == .success
+    @discardableResult private func set(_ t: Target, size: CGSize) -> Bool {
+        switch t {
+        case .own(let n):
+            return onMain {      // the top edge stays where it is
+                let s = CGSize(width: max(size.width, n.minSize.width), height: max(size.height, n.minSize.height))
+                n.setFrame(CGRect(x: n.frame.minX, y: n.frame.maxY - s.height, width: s.width, height: s.height), display: true)
+                return true
+            }
+        case .other(let w):
+            var s = size
+            guard let v = AXValueCreate(.cgSize, &s) else { return false }
+            return AXUIElementSetAttributeValue(w, kAXSizeAttribute as CFString, v) == .success
+        }
     }
-    @discardableResult private func place(_ w: AXUIElement, _ z: Place, on d: Displays.Display?) -> Bool {
+    @discardableResult private func place(_ w: Target, _ z: Place, on d: Displays.Display?) -> Bool {
         guard var r = d?.visible else { return false }
         if z != .full { r.size.width = (r.width / 2).rounded() }
         if z == .right { r.origin.x += r.width }
@@ -114,15 +161,20 @@ final class WindowControl {
         let ok = set(w, origin: r.origin)
         return set(w, size: r.size) && ok
     }
-    private func focus(_ w: AXUIElement) {
-        AXUIElementPerformAction(w, kAXRaiseAction as CFString)
-        var pid: pid_t = 0
-        if AXUIElementGetPid(w, &pid) == .success { AXUIElementSetAttributeValue(app(pid), kAXFrontmostAttribute as CFString, kCFBooleanTrue) }
+    private func focus(_ t: Target) {
+        switch t {
+        case .own(let n): onMain { n.makeKeyAndOrderFront(nil); NSApp.activate() }
+        case .other(let w):
+            AXUIElementPerformAction(w, kAXRaiseAction as CFString)
+            var pid: pid_t = 0
+            if AXUIElementGetPid(w, &pid) == .success { AXUIElementSetAttributeValue(app(pid), kAXFrontmostAttribute as CFString, kCFBooleanTrue) }
+        }
     }
     /// Brings an app to the front. The Accessibility route works even when macOS declines a plain activation.
     func activate(_ a: NSRunningApplication) {
         a.unhide(); a.activate()
         let pid = a.processIdentifier
+        guard pid != me else { return }
         queue.async { AXUIElementSetAttributeValue(self.app(pid), kAXFrontmostAttribute as CFString, kCFBooleanTrue) }
     }
 }

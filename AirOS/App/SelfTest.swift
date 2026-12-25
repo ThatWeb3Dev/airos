@@ -86,6 +86,7 @@ import SwiftUI
         NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: "/System/Applications/TextEdit.app"), configuration: .init(), completionHandler: nil); await wait(4)
         if let app = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.TextEdit").first {
             window.orderOut(nil)
+            m.ink.begin(CGPoint(x: 5, y: 5)); m.ink.move(CGPoint(x: 9, y: 9)); m.ink.end()      // keeps the overlay on screen
             m.windows.activate(app); await wait(0.8)
             Keyboard.press(53); await wait(0.6); Keyboard.press(45, .maskCommand); await wait(1.2)
             for (z, name) in [(WindowControl.Place.left, "left"), (.right, "right"), (.full, "maximize")] {
@@ -107,10 +108,29 @@ import SwiftUI
             app.forceTerminate()
         } else { log(false, "TextEdit did not open") }
 
+        // Window gestures on AirOS's own window used to freeze or crash the app. The overlay is on screen, as in real use.
+        m.ink.begin(CGPoint(x: 5, y: 5)); m.ink.move(CGPoint(x: 9, y: 9)); m.ink.end()
+        window.setFrame(CGRect(x: 250, y: 250, width: 500, height: 400), display: true); window.level = .normal
+        window.makeKeyAndOrderFront(nil); NSApp.activate(); await wait(0.8)
+        for round in 1...3 {
+            let a = onScreen(), x = window.frame.minX
+            m.windows.grab(at: a); for i in 1...15 { m.windows.drag(to: a + CGPoint(x: CGFloat(i) * 6, y: 0)); await wait(0.03) }
+            m.windows.drop(at: a + CGPoint(x: 90, y: 0)); await wait(0.4)
+            log(abs(window.frame.minX - x - 90) < 3, "drag AirOS's own window, round \(round)", "\(x) to \(window.frame.minX)")
+        }
+        for z in [WindowControl.Place.left, .right, .full] {
+            let ok = await withCheckedContinuation { k in m.windows.place(z) { k.resume(returning: $0) } }
+            log(ok, "snap AirOS's own window", "\(window.frame)")
+        }
+        let small = await withCheckedContinuation { k in m.windows.minimize { k.resume(returning: $0) } }; await wait(1)
+        log(small, "minimize AirOS's own window")
+        m.ink.clear()
+
         let v0 = MediaControl.volume
         if let v0 { MediaControl.volume = 0.31; let v = MediaControl.volume ?? -1; log(abs(v - 0.31) < 0.06, "volume", "\(v)"); MediaControl.volume = v0 } else { print("SKIP volume, this Mac has no audio output with a volume") }
 
         // Ink: export and handwriting
+        m.ink.clear()
         m.prefs.board = .whiteboard
         for (a, b) in [(CGPoint(x: 200, y: 200), CGPoint(x: 700, y: 210))] { m.ink.begin(a); for i in 1...20 { m.ink.move(a.lerp(to: b, CGFloat(i) / 20)) }; m.ink.end() }
         log(m.ink.document.strokes.first?.isShape == true, "line is corrected")

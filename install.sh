@@ -43,6 +43,7 @@ fi
 codesign --verify "$APP" || stop "The app's signature is not valid."
 
 pkill -x AirOS 2>/dev/null && sleep 1
+pkill -9 -x AirOS 2>/dev/null      # in case it has stopped responding
 rm -rf "$DEST/AirOS.app"
 ditto "$APP" "$DEST/AirOS.app" || stop "AirOS could not be copied to $DEST."
 # A new build counts as a new app for macOS, so an old Accessibility entry would look switched on without working.
