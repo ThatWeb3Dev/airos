@@ -87,7 +87,7 @@ final class GestureEngine {
     private var volume = StepTracker(step: 0.022), brightness = StepTracker(step: 0.045), playback = StepTracker(step: 0.21)
     private var zoomGrip = StepTracker(step: 0.17, settle: 0.2), twoHandZoom = StepTracker(step: 0.09, settle: 0.05)
     private var playHold = HoldDetector(0.35)
-    private var pointing = false, wave = WaveScroller()
+    private var pointing = false, pointSince: TimeInterval?, wave = WaveScroller()
 
     private var modeChanged = false
     private var pointer = CGPoint(x: 0.5, y: 0.5)
@@ -222,16 +222,22 @@ final class GestureEngine {
         let edge = pinch.update(ratio: ratio, valid: PoseClassifier.isPinchShaped(hand, .index), time: now)
         if !pinch.isDown && edge == .none { pinchBlocked = false }
         let index = hand.extension_(.index), middle = hand.extension_(.middle)
-        pointing = pointing ? index > 0.25 && middle < 0.7 : index > 0.5 && middle < 0.5
+        pointing = pointing ? index > 0.35 && middle < 0.7 : index > 0.5 && middle < 0.5
+        if !pointing { pointSince = nil } else if pointSince == nil { pointSince = now }
+        let shaped = PoseClassifier.isPinchShaped(hand, .index)
 
-        let nearPinch = ratio < config.pinchThreshold * 1.6
+        let nearPinch = shaped && ratio < config.pinchThreshold * 1.6
         if pinch.isDown || edge != .none || pressPoint != nil || nearPinch || pointing {
             wave.reset()
-            if nearPinch && !pinch.isDown && edge == .none && !pointing { _ = mapper.update(raw, time: now); return }
+            if !pinch.isDown && edge == .none && pressPoint == nil {
+                // Unfolding the finger moves its tip, so the cursor waits until the finger has settled.
+                if pointing && now - pointSince! < 0.15 { mapper.lift(); anchor.reset(); return }
+                if !pointing { mapper.lift(); return }
+            }
             steerAndClick(edge, .none, raw, now, &out)
             return
         }
-        mapper.lift()
+        mapper.lift(); anchor.reset()
         let dy = wave.update(hand, time: now)
         if dy != 0 { out.intents.append(.scroll(dx: 0, dy: -dy * 1400 * config.scrollSpeed * (config.naturalScroll ? 1 : -1))) }
     }
@@ -456,7 +462,7 @@ final class GestureEngine {
         if inking { out.intents.append(.inkEnd); inking = false }
         if lasering { out.intents.append(.laserOff); lasering = false }
         erasing = false; pinchBlocked = true
-        endScroll(); mapper.lift(); wave.reset(); pointing = false
+        endScroll(); mapper.lift(); wave.reset(); pointing = false; pointSince = nil
         volume.reset(); brightness.reset(); playback.reset(); zoomGrip.reset(); twoHandZoom.reset()
         poseHolds = [:]; customHolds = [:]
         wheelHold.reset(); brushHold.reset(); fistErase.reset(); playHold.reset()
