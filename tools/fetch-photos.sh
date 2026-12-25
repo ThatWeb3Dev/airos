@@ -11,4 +11,4 @@ crop 7 103 grip
 n=0; for l in pinch point openPalm peace peace-back horns; do crop $n 495 $l; n=$((n+1)); done
 crop 6 495 point-side; crop 7 495 pinkie
 n=0; for l in four-stop four-stop-back three tripod twoFingers twoFingers-back; do crop $n 890 $l; n=$((n+1)); done
-crop 7 890 three-other; crop 1 1273 lShape
+crop 7 890 three-other; sips -c 296 292 --cropOffset 1273 349 hagrid/images/gestures.png --out "$D/lShape.png" >/dev/null; sips -z 720 710 "$D/lShape.png" >/dev/null

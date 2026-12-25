@@ -49,7 +49,7 @@ struct SyntheticHand {
         }
         // Thumb: -1 stretched sideways, 0 stretched out, 1 folded over the palm
         let t = curl[0]
-        let mcp = CGPoint(x: -0.46, y: -0.42), out = CGPoint(x: -0.86, y: -0.86), side_ = CGPoint(x: -1.06, y: -0.46), folded = CGPoint(x: -0.02, y: -0.66)
+        let mcp = CGPoint(x: -0.46, y: -0.42), out = CGPoint(x: -0.94, y: -0.80), side_ = CGPoint(x: -1.06, y: -0.46), folded = CGPoint(x: -0.02, y: -0.66)
         let tip = t < 0 ? out.lerp(to: side_, -t) : out.lerp(to: folded, t)
         p[1] = CGPoint(x: -0.24, y: -0.18); p[2] = mcp; p[4] = tip
         p[3] = mcp.lerp(to: tip, 0.55) + CGPoint(x: -0.05 * max(t, 0), y: -0.05 * max(t, 0))

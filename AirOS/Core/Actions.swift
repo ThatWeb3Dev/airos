@@ -26,12 +26,12 @@ enum Mode: String, Codable, CaseIterable, Identifiable {
     /// Poses the mode uses for its own continuous controls. They cannot be bound to an action.
     var reserved: Set<Pose> {
         switch self {
-        case .mouse: [.point, .twoFingers, .tripod, .openPalm, .fist, .pinch, .middlePinch]
-        case .presentation: [.point, .fist, .openPalm, .pinch, .middlePinch]
-        case .draw: [.point, .fist, .openPalm, .pinch, .middlePinch, .peace]
+        case .mouse: [.point, .lShape, .twoFingers, .tripod, .openPalm, .fist, .pinch, .middlePinch]
+        case .presentation: [.point, .lShape, .fist, .openPalm, .pinch, .middlePinch]
+        case .draw: [.point, .lShape, .fist, .openPalm, .pinch, .middlePinch, .peace]
         case .media: [.openPalm, .twoFingers, .lShape, .fist, .pinch, .middlePinch]
-        case .scroll: [.point, .twoFingers, .openPalm, .fist, .pinch, .middlePinch]
-        case .window: [.point, .openPalm, .fist, .pinch, .middlePinch]
+        case .scroll: [.point, .lShape, .twoFingers, .openPalm, .fist, .pinch, .middlePinch]
+        case .window: [.point, .lShape, .openPalm, .fist, .pinch, .middlePinch]
         }
     }
 }

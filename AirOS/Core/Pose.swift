@@ -62,15 +62,17 @@ enum PoseClassifier {
         let isDown = (1 - smoothstep(0.6, 1.0, angleBetween(thumbDir, down))) * (hand[.thumbTip].y > knuckles.map(\.y).max()! ? 1 : 0)
         let vertical = max(isUp, isDown) * thumbLong
 
+        let thumbOut = smoothstep(0.5, 0.85, t), beside = smoothstep(0.35, 0.65, hand.thumbAcross)
+
         let scores: [(Pose, CGFloat)] = [
-            (.point, all(i, 1 - m, 1 - r, 1 - l, 1 - max(0, t - 0.75) * 4)),
-            (.lShape, all(i, 1 - m, 1 - r, 1 - l, smoothstep(0.7, 0.95, t))),
-            (.twoFingers, all(i, m, 1 - r, 1 - l, together, 1 - 0.9 * smoothstep(0.75, 0.98, t))),
-            (.peace, all(i, m, 1 - r, 1 - l, 1 - together, 1 - 0.9 * smoothstep(0.75, 0.98, t))),
-            (.tripod, all(i, m, 1 - r, 1 - l, smoothstep(0.7, 0.95, t))),
+            (.point, all(i, 1 - m, 1 - r, 1 - l, 1 - thumbOut)),
+            (.lShape, all(i, 1 - m, 1 - r, 1 - l, thumbOut)),
+            (.twoFingers, all(i, m, 1 - r, 1 - l, together, 1 - thumbOut)),
+            (.peace, all(i, m, 1 - r, 1 - l, 1 - together, 1 - thumbOut)),
+            (.tripod, all(i, m, 1 - r, 1 - l, thumbOut)),
             (.three, all(i, m, r, 1 - l)),
-            (.four, all(i, m, r, l, 1 - smoothstep(0.3, 0.6, t))),
-            (.openPalm, all(i, m, r, l, smoothstep(0.3, 0.6, t))),
+            (.four, all(i, m, r, l, 1 - beside)),
+            (.openPalm, all(i, m, r, l, beside)),
             (.horns, all(i, 1 - m, 1 - r, l)),
             (.call, all(t, 1 - i, 1 - m, 1 - r, l)),
             (.thumbsUp, all(curled, isUp, thumbLong)),

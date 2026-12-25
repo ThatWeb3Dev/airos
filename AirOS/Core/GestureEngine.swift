@@ -194,7 +194,7 @@ final class GestureEngine {
         case .media: media(hand, pose, now, &out)
         case .scroll:
             scroll(hand, pose, now, &out)
-            if pose == .point || pinch.isDown || index != .none { steerAndClick(index, middle, raw, now, &out) } else { mapper.lift() }
+            if pose == .point || pose == .lShape || pinch.isDown || index != .none { steerAndClick(index, middle, raw, now, &out) } else { mapper.lift() }
         case .window: window(pose, index, middle, raw, now, &out)
         }
         discrete(hand, pose, busy, now, &out)
@@ -280,7 +280,7 @@ final class GestureEngine {
 
     private func presentation(_ pose: Pose, _ index: PinchDetector.Edge, _ raw: CGPoint, _ now: TimeInterval, _ out: inout EngineOutput) {
         ink(index, raw, now, &out)
-        if !inking, pose == .point, !pinch.isDown {
+        if !inking, pose == .point || pose == .lShape, !pinch.isDown {
             lasering = true
             out.intents.append(.laser(pointer))
         } else if lasering { lasering = false; out.intents.append(.laserOff) }
@@ -289,7 +289,7 @@ final class GestureEngine {
 
     private func draw(_ hand: Hand, _ pose: Pose, _ index: PinchDetector.Edge, _ raw: CGPoint, _ now: TimeInterval, _ out: inout EngineOutput) {
         ink(index, raw, now, &out)
-        if !inking, pose == .point { out.intents.append(.brush(pointer)) }
+        if !inking, pose == .point || pose == .lShape { out.intents.append(.brush(pointer)) }
         if fistErase.update(pose == .fist, speed: 0, time: now) { erasing = true }
         if pose != .fist { erasing = false }
         if erasing {
