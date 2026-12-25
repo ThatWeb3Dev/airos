@@ -1,0 +1,18 @@
+name: Build
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out
+          { sw_vers; uname -m; ls /Applications | grep Xcode; xcodebuild -version; system_profiler SPDisplaysDataType | head -20; csrutil status
+            sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "select service,client,auth_value from access"; } > out/log.txt 2>&1 || true
+          git config user.name ThatWeb3Dev; git config user.email 153332791+ThatWeb3Dev@users.noreply.github.com
+          git checkout --orphan build-output; git rm -rfq --cached .; git add -f out; git commit -qm "Build output"; git push -f origin build-output
