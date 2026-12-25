@@ -245,14 +245,15 @@ struct CinematicView: View {
 private struct Reticle: View {
     @ObservedObject var live: LiveState
     var body: some View {
+        let f = live.feedback, aspect = live.aspect
         Canvas { c, size in
-            guard let h = live.feedback.hands.first(where: { $0.side == live.feedback.primary }) else { return }
-            let fit = max(size.width / live.aspect, size.height)
-            let o = CGPoint(x: (size.width - fit * live.aspect) / 2, y: (size.height - fit) / 2)
+            guard let h = f.hands.first(where: { $0.side == f.primary }) else { return }
+            let fit = max(size.width / aspect, size.height)
+            let o = CGPoint(x: (size.width - fit * aspect) / 2, y: (size.height - fit) / 2)
             let p = CGPoint(x: o.x + h.palmCenter.x * fit, y: o.y + h.palmCenter.y * fit), r = h.scale * fit * 1.75
             func arc(_ r: CGFloat, _ a: Double, _ b: Double) -> Path { Path { $0.addArc(center: p, radius: r, startAngle: .degrees(a), endAngle: .degrees(b), clockwise: false) } }
             c.stroke(arc(r, 0, 360), with: .color(Palette.cyan.opacity(0.18)), lineWidth: 1)
-            c.stroke(arc(r, -90, -90 + 360 * live.feedback.pose.confidence), with: .color(Palette.cyan.opacity(0.9)), style: .init(lineWidth: 2.5, lineCap: .round))
+            c.stroke(arc(r, -90, -90 + 360 * f.pose.confidence), with: .color(Palette.cyan.opacity(0.9)), style: .init(lineWidth: 2.5, lineCap: .round))
             for i in 0..<72 { let a = Double(i) * 5; c.stroke(arc(r + 14, a, a + (i % 6 == 0 ? 1.2 : 0.5)), with: .color(.white.opacity(i % 6 == 0 ? 0.5 : 0.22)), lineWidth: 9) }
             let turn = h.roll * 180 / .pi - 90
             c.stroke(arc(r + 28, turn - 3, turn + 3), with: .color(Palette.cyan), lineWidth: 4)

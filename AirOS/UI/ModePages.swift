@@ -128,13 +128,14 @@ struct CalibrationView: View {
     @ObservedObject var live: LiveState
     var done: () -> Void
     var body: some View {
+        let aspect = live.aspect, trail = calibrator.trail
         VStack(alignment: .leading, spacing: 12) {
             ZStack {
                 CameraStage(live: live)
                 Canvas { c, s in
-                    func at(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x / live.aspect * s.width, y: p.y * s.height) }
+                    func at(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x / aspect * s.width, y: p.y * s.height) }
                     var path = Path()
-                    for (i, p) in calibrator.trail.enumerated() { i == 0 ? path.move(to: at(p)) : path.addLine(to: at(p)) }
+                    for (i, p) in trail.enumerated() { i == 0 ? path.move(to: at(p)) : path.addLine(to: at(p)) }
                     c.stroke(path, with: .color(Palette.cyan), style: .init(lineWidth: 3, lineCap: .round, lineJoin: .round))
                 }.allowsHitTesting(false)
                 if let r = calibrator.region { RegionView(region: r, aspect: live.aspect) }
