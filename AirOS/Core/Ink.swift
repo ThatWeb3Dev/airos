@@ -130,7 +130,8 @@ enum ShapeCorrector {
     /// A straight shaft whose end doubles back into a head, drawn without lifting.
     private static func arrow(_ pts: [CGPoint], _ diagonal: CGFloat) -> (Kind, [CGPoint])? {
         let start = pts[0]
-        let k = pts.indices.max { pts[$0].distance(to: start) < pts[$1].distance(to: start) }!
+        let far = pts.map { $0.distance(to: start) }.max()!
+        let k = pts.firstIndex { $0.distance(to: start) > 0.985 * far }!
         guard k > 20, k < pts.count - 6 else { return nil }
         let tip = pts[k], shaft = tip.distance(to: start), head = Array(pts[k...])
         let headLength = zip(head, head.dropFirst()).map { $0.distance(to: $1) }.reduce(0, +)
