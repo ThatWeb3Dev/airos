@@ -16,7 +16,7 @@ final class PointerDriver {
     private var current = CGPoint.zero, target = CGPoint.zero
     private var scrollLeft = CGPoint.zero, carry = CGPoint.zero
     private var last = CACurrentMediaTime()
-    private var isDown = false, clicks = 1
+    private var isDown = false, clicks = 1, downAt: TimeInterval = 0
     private var yieldUntil: TimeInterval = 0
     /// Time constant of the glide, in seconds.
     private let glide = 0.016
@@ -59,12 +59,15 @@ final class PointerDriver {
             guard !self.yielding, !self.isDown else { return }
             self.current = p; self.target = p; self.clicks = clicks
             self.post(.mouseMoved, p); self.post(.leftMouseDown, p)
-            self.isDown = true
+            self.isDown = true; self.downAt = CACurrentMediaTime()
         }
     }
     func release(at p: CGPoint) {
         queue.async {
             guard self.isDown else { return }
+            // Some apps miss a click without any length.
+            let length = CACurrentMediaTime() - self.downAt
+            if length < 0.045 { usleep(UInt32((0.045 - length) * 1_000_000)) }
             if self.current.distance(to: p) > 1 { self.post(.leftMouseDragged, p) }
             self.current = p; self.target = p
             self.post(.leftMouseUp, p)

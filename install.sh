@@ -33,7 +33,7 @@ else
   find AirOS -name '*.swift' > build/files.txt
   if xcrun swiftc -O -whole-module-optimization -parse-as-library -swift-version 5 -module-name AirOS -target "$(uname -m)-apple-macos14.0" \
     -o "$APP/Contents/MacOS/AirOS" $(cat build/files.txt) > build/log.txt 2>&1; then
-    sed -e 's/$(EXECUTABLE_NAME)/AirOS/; s/$(PRODUCT_BUNDLE_IDENTIFIER)/com.airos.app/; s/$(MARKETING_VERSION)/1.0/; s/$(CURRENT_PROJECT_VERSION)/1/; s/$(MACOSX_DEPLOYMENT_TARGET)/14.0/' AirOS/Resources/Info.plist > "$APP/Contents/Info.plist"
+    sed -e 's/$(EXECUTABLE_NAME)/AirOS/; s/$(PRODUCT_BUNDLE_IDENTIFIER)/com.airos.app/; s/$(MARKETING_VERSION)/1.2/; s/$(CURRENT_PROJECT_VERSION)/1/; s/$(MACOSX_DEPLOYMENT_TARGET)/14.0/' AirOS/Resources/Info.plist > "$APP/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string AppIcon" "$APP/Contents/Info.plist"
     rm -rf build/AppIcon.iconset; mkdir build/AppIcon.iconset; cp AirOS/Resources/Assets.xcassets/AppIcon.appiconset/*.png build/AppIcon.iconset/
     iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns" || stop "The icon could not be made."
@@ -48,5 +48,5 @@ rm -rf "$DEST/AirOS.app"
 ditto "$APP" "$DEST/AirOS.app" || stop "AirOS could not be copied to $DEST."
 # A new build counts as a new app for macOS, so an old Accessibility entry would look switched on without working.
 [ -n "${AIROS_NO_OPEN:-}" ] || tccutil reset Accessibility com.airos.app >/dev/null 2>&1
-echo; echo "AirOS is installed in $DEST."
+echo; echo "AirOS 1.2 is installed in $DEST."
 [ -n "${AIROS_NO_OPEN:-}" ] || open "$DEST/AirOS.app"

@@ -78,6 +78,16 @@ import SwiftUI
         await play(.pose(.twoFingers), 0.5, by: CGPoint(x: 0, y: -0.2)); await wait(0.5)
         log(probe.scroll < -100, "two fingers scroll", "\(Int(probe.scroll)) points")
 
+        // The same with Simple controls, and a hand that sinks while it pinches.
+        engine.config = Preferences().engineConfig(); engine.syncPointer(to: Displays.shared.unit(onScreen()))
+        await play(.pose(.fist), 0.5); await play(.pose(.point), 0.8)
+        probe.clicks = []; probe.ups = 0; probe.drags = 0
+        for _ in 0..<5 {
+            for a in [0.5, 1.0, 1.0, 1.0] { await play(pinched(.index, a), 0.034, by: CGPoint(x: 0.01, y: 0.03)) }
+            await play(pinched(.index, 0.4), 0.034); await play(.pose(.point), 0.9)
+        }
+        log(probe.clicks == [1, 1, 1, 1, 1] && probe.ups == 5 && probe.drags == 0, "simple pinch: five clean clicks", "\(probe.clicks) ups \(probe.ups) drags \(probe.drags)")
+
         window.makeKeyAndOrderFront(nil); await wait(0.2)
         Keyboard.press(Keyboard.right); Keyboard.press(Keyboard.pageDown); await wait(0.4)
         log(probe.keys == [Keyboard.right, Keyboard.pageDown], "slide keys arrive", "\(probe.keys)")

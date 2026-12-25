@@ -106,6 +106,7 @@ import SwiftUI
         pointer.releaseAll()
         cancelPending()
         trackingState = .off; gesture = "None"
+        stage.approach(0)
         live.feedback = Feedback(); live.stats = FrameStats()
         ink.endAll()
         stage.update()
@@ -185,6 +186,7 @@ import SwiftUI
         let name = out.feedback.pose.confidence >= 0.5 && out.feedback.state != .paused ? out.feedback.pose.pose.title : "None"
         if gesture != name { gesture = name }
         stage.hold(out.feedback.hold)
+        if prefs.simple { stage.approach(practice == nil ? out.feedback.closeness : 0) }
         analytics.latency(stats.latencyMS)
         practice?.frame(out, frame)
         handle(out.intents)
@@ -203,7 +205,8 @@ import SwiftUI
             if let p = practice { p.intent(i); if case .wheelOpen = i { pipeline.edit { $0.closeWheel() } }; continue }
             switch i {
             case .move(let p): stage.cursor(at: Displays.shared.point(p))
-            case .press(let p, let n): did(n > 1 ? "Double pinch" : "Pinch", n > 1 ? "Double-click" : "Click", at: p)
+            case .press(let p, let n): if prefs.simple { did(n > 1 ? "Double pinch" : "Pinch", n > 1 ? "Double-click" : "Click", at: nil); continue }
+                did(n > 1 ? "Double pinch" : "Pinch", n > 1 ? "Double-click" : "Click", at: p)
             case .release: stage.cursorReleased()
             case .rightClick: did("Middle pinch", "Right-click", at: nil)
             case .scroll: scrolled = true; if !scrolling { did(prefs.simple ? "Wave" : "Two-finger scroll", "Scroll", at: nil, sound: false) }

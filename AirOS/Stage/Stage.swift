@@ -141,6 +141,14 @@ final class FloatingPanel: NSPanel {
         // The ring follows the cursor only while a pinch is held, so it stays out of the way otherwise.
         if glowing { inkPanels.forEach { $0.view.glow(at: $0.frame.contains(p) ? p : nil) } }
     }
+    private var approaching = false
+    func approach(_ closeness: Double) {
+        let on = closeness > 0.15 && model.prefs.effects
+        guard on || approaching else { return }
+        approaching = on
+        let c = PointerDriver.cursor
+        inkPanels.forEach { $0.view.approach(at: on && $0.frame.contains(c) ? c : nil, closeness) }
+    }
     func cursorReleased() { glowing = false; inkPanels.forEach { $0.view.glow(at: nil) } }
 
     func snapHint(_ z: WindowControl.Place?, at p: CGPoint) {

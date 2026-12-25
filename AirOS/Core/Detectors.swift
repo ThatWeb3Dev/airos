@@ -231,3 +231,41 @@ struct WaveScroller {
         return sign == direction ? d.y * (0.6 + min(v, 3) * 0.6) : 0
     }
 }
+
+/// A forgiving pinch for Simple controls. It reacts on the first frame, also when thumb and finger only
+/// come close with a quick, clear movement, and it lets go early so that quick taps are not merged.
+struct EasyPinch {
+    var threshold: CGFloat = 0.38
+    private(set) var isDown = false
+    private var low: CGFloat = 1
+    private var recent: [(t: TimeInterval, r: CGFloat)] = []
+
+    mutating func reset() { isDown = false; low = 1; recent = [] }
+
+    /// How much the gap has closed within the last moments.
+    var closing: CGFloat { (recent.map(\.r).max() ?? 0) - (recent.last?.r ?? 0) }
+
+    mutating func update(ratio: CGFloat, hand: Hand, time: TimeInterval) -> PinchDetector.Edge {
+        recent.append((time, ratio)); recent.removeAll { time - $0.t > 0.3 }
+        if isDown {
+            low = min(low, ratio)
+            guard ratio > max(threshold * 1.2, low + 0.17) else { return .none }
+            isDown = false; recent = [(time, ratio)]
+            return .ended
+        }
+        guard Self.isShaped(hand) else { return .none }
+        let quick = ratio < threshold + 0.12 && closing > max(0.28, ratio * 0.9) && Self.reach(hand) > 1.1
+        guard ratio < threshold || quick else { return .none }
+        isDown = true; low = ratio
+        return .began
+    }
+
+    static func reach(_ h: Hand) -> CGFloat { h[.indexTip].distance(to: h[.wrist]) / max(h[.indexMCP].distance(to: h[.wrist]), 0.001) }
+
+    /// Tells a pinch from a fist, where the thumb also touches the index finger.
+    static func isShaped(_ h: Hand) -> Bool {
+        let reach = reach(h), out = h[.indexTip].distance(to: h[.indexMCP]) / h.scale
+        let others = max(h.extension_(.middle), h.extension_(.ring), h.extension_(.little))
+        return (reach > 1.0 && out > 0.25) || (others > 0.5 && reach > 0.85 && out > 0.2)
+    }
+}

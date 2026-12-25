@@ -161,6 +161,15 @@ import QuartzCore
 
     // MARK: Cursor glow
 
+    /// A ring that closes around the cursor while the fingers come together.
+    func approach(at p: CGPoint?, _ closeness: Double) {
+        CATransaction.begin(); CATransaction.setDisableActions(true)
+        if let p, closeness > 0.15 {
+            let k = 1.7 - 1.15 * closeness
+            ring.position = local(p); ring.transform = CATransform3DMakeScale(k, k, 1); ring.opacity = Float(0.25 + 0.75 * closeness)
+        } else { ring.opacity = 0; ring.transform = CATransform3DIdentity }
+        CATransaction.commit()
+    }
     func glow(at p: CGPoint?) {
         CATransaction.begin(); CATransaction.setDisableActions(true)
         if let p { ring.position = local(p); ring.opacity = 0.55 }

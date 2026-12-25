@@ -7,7 +7,8 @@ Show your palm to the camera, 40 to 80 cm away. A loose, half-open hand does not
 | Gesture | Result |
 |---|---|
 | Move your index finger, other fingers closed | Move the cursor |
-| Touch thumb and index finger | Click. Twice for a double-click, hold and move to drag. |
+| Touch thumb and index finger | Click, right away. Twice for a double-click. Keep holding, then move, to drag. |
+| Hold the cursor still for a second (off at first, switch in the Command Center) | Click |
 | Open your hand and wave your fingers down or up | Scroll down or up. The way back is ignored, so just keep waving. |
 | Close your hand | Rest, or move your hand back without moving the cursor |
 

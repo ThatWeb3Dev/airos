@@ -14,6 +14,8 @@ struct EngineConfig {
     var mapper = PointerMapper()
     /// Only three gestures: one finger moves, a pinch clicks, waving several fingers scrolls.
     var simple = false
+    /// In Simple controls: also click when the cursor rests on one spot.
+    var dwellClick = false
 
     /// 0 needs large, clear gestures. 1 reacts to small ones.
     mutating func apply(sensitivity s: Double) {
@@ -60,6 +62,8 @@ struct Feedback {
     /// Name and progress of a gesture that is being held, for the progress ring.
     var hold: (name: String, progress: Double)?
     var pinch = 0.0
+    /// Simple controls: how close thumb and index finger are to a click, 0...1.
+    var closeness = 0.0
     var speed: CGFloat = 0
 }
 
@@ -87,6 +91,8 @@ final class GestureEngine {
     private var volume = StepTracker(step: 0.022), brightness = StepTracker(step: 0.045), playback = StepTracker(step: 0.21)
     private var zoomGrip = StepTracker(step: 0.17, settle: 0.2), twoHandZoom = StepTracker(step: 0.09, settle: 0.05)
     private var playHold = HoldDetector(0.35)
+    private var easyPinch = EasyPinch(), frozenSince: TimeInterval?, holdStart: (t: TimeInterval, raw: CGPoint)?
+    private var trail: [(t: TimeInterval, p: CGPoint)] = [], dwellState: (at: CGPoint, since: TimeInterval, done: Bool)?
     private var pointing = false, pointSince: TimeInterval?, wave = WaveScroller()
 
     private var modeChanged = false
@@ -118,6 +124,7 @@ final class GestureEngine {
         pinch.threshold = config.pinchThreshold
         middlePinch.threshold = config.pinchThreshold
         otherPinch.threshold = config.pinchThreshold
+        easyPinch.threshold = config.pinchThreshold
         swipe.distance = config.swipeDistance
         swipe.refractory = max(0.45, config.cooldown)
     }
@@ -163,7 +170,7 @@ final class GestureEngine {
         let pose = stablePose
 
         // The fist works in every state, so control can always be switched off and on again.
-        let busy = pressPoint != nil || inking || grabbing
+        let busy = pressPoint != nil || inking || grabbing || buttonIsDown
         toggleHold.duration = map.mode == .presentation || map.mode == .draw ? 1.6 : 0.7
         if toggleHold.update(pose == .fist && !busy && !wheelIsOpen && !isSimple, speed: palmSpeed, time: now) {
             isControlActive.toggle()
@@ -218,28 +225,81 @@ final class GestureEngine {
 
     private func simple(_ hand: Hand, _ raw: CGPoint, _ now: TimeInterval, _ out: inout EngineOutput) {
         // Only thumb and index finger matter for a click, whatever the other fingers do.
-        let ratio = hand.pinchRatio(.index)
-        let edge = pinch.update(ratio: ratio, valid: PoseClassifier.isPinchShaped(hand, .index), time: now)
-        if !pinch.isDown && edge == .none { pinchBlocked = false }
+        let ratio = hand.pinchRatio(.index), shaped = EasyPinch.isShaped(hand)
+        let edge = easyPinch.update(ratio: ratio, hand: hand, time: now)
+        if !easyPinch.isDown && edge == .none { pinchBlocked = false }
+
         let index = hand.extension_(.index), middle = hand.extension_(.middle)
         pointing = pointing ? index > 0.35 && middle < 0.7 : index > 0.5 && middle < 0.5
         if !pointing { pointSince = nil } else if pointSince == nil { pointSince = now }
-        let shaped = PoseClassifier.isPinchShaped(hand, .index)
 
-        let nearPinch = shaped && ratio < config.pinchThreshold * 1.6
-        if pinch.isDown || edge != .none || pressPoint != nil || nearPinch || pointing {
-            wave.reset()
-            if !pinch.isDown && edge == .none && pressPoint == nil {
-                // Unfolding the finger moves its tip, so the cursor waits until the finger has settled.
-                if pointing && now - pointSince! < 0.15 { mapper.lift(); anchor.reset(); return }
-                if !pointing { mapper.lift(); return }
-            }
-            steerAndClick(edge, .none, raw, now, &out)
+        // The cursor stops as soon as the fingers start to close, so the click lands where the user was looking.
+        let closing = shaped && (ratio < config.pinchThreshold * 1.45 || easyPinch.closing > 0.16 && ratio < 0.75)
+        if closing && !easyPinch.isDown { if frozenSince == nil { frozenSince = now } } else if !easyPinch.isDown && edge == .none { frozenSince = nil }
+        if pointing || closing || easyPinch.isDown { out.feedback.closeness = Double(clamp((0.95 - ratio) / (0.95 - config.pinchThreshold), 0, 1)) }
+
+        if edge == .began {
+            wave.reset(); mapper.lift()
+            guard !pinchBlocked else { return }
+            // Closing the fingers already nudged the cursor a little. Go back to where it was just before.
+            let before = (frozenSince ?? now) - 0.07
+            let at = trail.last { $0.t <= before && $0.p.distance(to: pointer) < 0.05 }?.p ?? pointer
+            click(at, now, &out)
+            holdStart = (now, raw)
             return
         }
-        mapper.lift(); anchor.reset()
+        if easyPinch.isDown {
+            guard let start = holdStart else { return }
+            if dragging {
+                pointer = mapper.update(raw, time: now)
+                out.intents.append(.move(pointer))
+            } else if now - start.t < 0.3 { holdStart = (start.t, raw)          // the hand may still settle
+            } else if raw.distance(to: start.raw) > 0.05 {                       // held and moved on purpose: drag
+                dragging = true; buttonIsDown = true; mapper.lift()
+                out.intents.append(.press(pointer, clicks: 1))
+            }
+            return
+        }
+        if edge == .ended {
+            if dragging { out.intents.append(.release(pointer)) }
+            dragging = false; buttonIsDown = false; holdStart = nil; frozenSince = nil
+            mapper.lift(); anchor.reset(); wave.reset()
+            pointSince = now                                                     // opening the fingers must not move the cursor
+            return
+        }
+        if closing { mapper.lift(); return }
+
+        if pointing {
+            wave.reset()
+            if now - pointSince! < 0.12 { mapper.lift(); anchor.reset(); return }
+            pointer = mapper.update(raw, time: now)
+            trail.append((now, pointer)); if trail.count > 30 { trail.removeFirst() }
+            out.intents.append(.move(pointer))
+            if config.dwellClick { dwell(now, &out) }
+            return
+        }
+        mapper.lift(); anchor.reset(); dwellState = nil
         let dy = wave.update(hand, time: now)
         if dy != 0 { out.intents.append(.scroll(dx: 0, dy: -dy * 1400 * config.scrollSpeed * (config.naturalScroll ? 1 : -1))) }
+    }
+
+    /// A complete click at once. It does not wait for the fingers to open, and a drifting hand cannot turn it into a drag.
+    private func click(_ p: CGPoint, _ now: TimeInterval, _ out: inout EngineOutput) {
+        var count = 1, at = p
+        if let l = lastClick, now - l.time < 0.7, l.point.distance(to: p) < 0.06 { count = min(l.count + 1, 3); at = l.point }
+        lastClick = (now, at, count)
+        pointer = at; mapper.place(at: at); trail = []
+        out.intents += [.press(at, clicks: count), .release(at)]
+    }
+
+    /// Optional: clicks when the cursor rests on one spot for a second. It has to move away before the next click.
+    private func dwell(_ now: TimeInterval, _ out: inout EngineOutput) {
+        guard var d = dwellState else { dwellState = (pointer, now, false); return }
+        if pointer.distance(to: d.at) > (d.done ? 0.03 : 0.012) { d = (pointer, now, false) }
+        let progress = (now - d.since - 0.2) / 0.9
+        if !d.done && progress > 0 { out.feedback.hold = ("Click", min(progress, 1)) }
+        if !d.done && progress >= 1 { d.done = true; click(d.at, now, &out); d.at = pointer }
+        dwellState = d
     }
 
     // MARK: - Modes
@@ -463,6 +523,7 @@ final class GestureEngine {
         if lasering { out.intents.append(.laserOff); lasering = false }
         erasing = false; pinchBlocked = true
         endScroll(); mapper.lift(); wave.reset(); pointing = false; pointSince = nil
+        easyPinch.reset(); frozenSince = nil; holdStart = nil; trail = []; dwellState = nil
         volume.reset(); brightness.reset(); playback.reset(); zoomGrip.reset(); twoHandZoom.reset()
         poseHolds = [:]; customHolds = [:]
         wheelHold.reset(); brushHold.reset(); fistErase.reset(); playHold.reset()

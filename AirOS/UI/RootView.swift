@@ -55,7 +55,10 @@ struct Sidebar: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text("AirOS").font(.system(size: 20, weight: .medium)).padding(.leading, 12).padding(.top, 46).padding(.bottom, 16)
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                Text("AirOS").font(.system(size: 20, weight: .medium))
+                Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "").font(.note).foregroundStyle(Palette.dim)
+            }.padding(.leading, 12).padding(.top, 46).padding(.bottom, 16)
             ForEach(Section.allCases) { s in
                 if s == .mouse || s == .studio { Separator().padding(.vertical, 8).padding(.horizontal, 12) }
                 Button { model.section = s } label: {
@@ -124,6 +127,7 @@ struct SimplePanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             ToggleRow(title: "Simple controls", note: model.prefs.simple ? "Only these three gestures work, in every app. Close your hand to rest or to reposition it." : "All gestures are on. Each mode has its own.", isOn: $model.prefs.simple)
+            if model.prefs.simple { ToggleRow(title: "Also click by holding still", note: "Keep the cursor on one spot for a second. Helpful if pinching is hard.", isOn: $model.prefs.dwellClick) }
             if model.prefs.simple { HStack(spacing: 14) { ForEach(Self.lines.indices, id: \.self) { i in GestureLine(pose: Self.lines[i].0, gesture: Self.lines[i].1, result: Self.lines[i].2) } } }
         }.panel(15, lit: model.prefs.simple)
     }

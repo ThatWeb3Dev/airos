@@ -386,4 +386,67 @@ final class EngineTests: XCTestCase {
             if r.pose == .point { XCTAssertFalse(s.moves.isEmpty) }
         }
     }
+
+    /// Pinches with a hand that dips and drifts, as real hands do.
+    private func sloppyPinch(_ s: Sim, closed: CGFloat = 1, frames: Int = 3, drift: CGPoint = CGPoint(x: 0.01, y: 0.03), open: Bool = false) {
+        var path: [CGFloat] = [closed * 0.5] + Array(repeating: closed, count: frames) + [closed * 0.5, 0]
+        if frames == 1 { path = [closed * 0.5, closed, closed * 0.4, 0] }
+        for (i, a) in path.enumerated() {
+            var h = s.pinching(.index, a); if open { h.curl = [0.2, 0, 0.1, 0.1, 0.1] }
+            s.hold(h, 0.034, moveBy: i < path.count / 2 ? drift : drift * -1)
+        }
+    }
+    private var presses: (Intent) -> CGPoint? { { if case .press(let p, _) = $0 { return p } else { return nil } } }
+
+    func testEasyClickSurvivesADriftingHandAndLandsOnTarget() {
+        for frames in [1, 3, 9] { for open in [false, true] { for closed in [0.75, 1.0] as [CGFloat] {
+            let s = simpleSim(); s.hold(.point, 0.8); let aim = s.moves.last!; s.clear()
+            sloppyPinch(s, closed: closed, frames: frames, open: open)
+            let n = "frames \(frames) open \(open) closed \(closed)"
+            XCTAssertEqual(s.presses, [1], n); XCTAssertEqual(s.releases, 1, n)
+            XCTAssertLessThan(s.intents.compactMap(presses).first?.distance(to: aim) ?? 1, 0.012, n)
+            XCTAssertEqual(s.scrollY, 0, n)
+            s.hold(.point, 0.6)
+            XCTAssertEqual(s.presses.count, 1, n); XCTAssertLessThan(s.moves.last!.distance(to: aim), 0.05, "the cursor stays after a click, " + n)
+        } } }
+    }
+    func testEasyClickIsComplete() {
+        let s = simpleSim(); s.hold(.point, 0.8); s.clear()
+        for a in [0.5, 1.0] as [CGFloat] { s.hold(s.pinching(.index, a), 0.034) }
+        XCTAssertEqual(s.presses, [1]); XCTAssertEqual(s.releases, 1, "the click is finished before the fingers open")
+    }
+    func testEasyDoubleClickAndTwoClicks() {
+        let s = simpleSim(); s.hold(.point, 0.8); s.clear()
+        sloppyPinch(s, frames: 2); sloppyPinch(s, frames: 2)
+        XCTAssertEqual(s.presses, [1, 2])
+        s.hold(.point, 0.9); s.clear(); sloppyPinch(s)
+        XCTAssertEqual(s.presses, [1])
+    }
+    func testEasyDrag() {
+        let s = simpleSim(); s.hold(.point, 0.8); s.clear()
+        for a in [0.5, 1.0] as [CGFloat] { s.hold(s.pinching(.index, a), 0.034) }
+        s.hold(s.pinching(.index, 1), 0.4); s.clear()
+        s.hold(s.pinching(.index, 1), 0.6, moveBy: CGPoint(x: 0.3, y: 0))
+        XCTAssertEqual(s.presses, [1]); XCTAssertEqual(s.releases, 0); XCTAssertGreaterThan(s.moves.count, 8)
+        s.nothing(0.5); XCTAssertEqual(s.releases, 1, "losing the hand lets go")
+    }
+    func testClosingTheHandNeverClicks() {
+        for from in [[1, 0, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 0, 0], [0.5, 0, 0.6, 0.6, 0.6]] as [[CGFloat]] { for steps in [2, 4, 8] {
+            let s = simpleSim(); s.hold(SyntheticHand(curl: from), 0.6); s.clear()
+            for i in 1...steps { let t = CGFloat(i) / CGFloat(steps); s.hold(SyntheticHand(curl: from.map { $0 + (1 - $0) * t }), 0.034) }
+            s.hold(.fist, 0.4)
+            for i in 1...steps { let t = CGFloat(i) / CGFloat(steps); s.hold(SyntheticHand(curl: from.map { 1 + ($0 - 1) * t }), 0.034) }
+            s.hold(SyntheticHand(curl: from), 0.4)
+            XCTAssertTrue(s.presses.isEmpty, "from \(from) in \(steps) frames")
+        } }
+    }
+    func testHoldingStillClicksOnlyWhenSwitchedOn() {
+        for on in [false, true] {
+            let s = simpleSim(); s.engine.config.dwellClick = on
+            s.hold(.point, 3)
+            XCTAssertEqual(s.presses.count, on ? 1 : 0)
+            s.hold(.point, 0.5, moveBy: CGPoint(x: 0.2, y: 0)); s.hold(.point, 2)
+            XCTAssertEqual(s.presses.count, on ? 2 : 0)
+        }
+    }
 }
