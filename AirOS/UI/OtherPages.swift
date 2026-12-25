@@ -100,6 +100,8 @@ struct GuidePage: View {
     ]
     var body: some View {
         Page(title: "Gesture Guide", detail: "Shown for the right hand. The left hand works the same way, mirrored.") {
+            SimplePanel()
+            if model.prefs.simple { Text("The gestures below work when Simple controls are off.").font(.body13).foregroundStyle(Palette.dim) }
             Group_(title: "The basics") { GestureList(lines: basics) }
             Group_(title: "Command wheel") {
                 GestureList(lines: [(model.prefs.wheelPose, "Hold for half a second", "Open the wheel"), (.point, "Move towards an item", "Choose"), (.pinch, "Pinch", "Run it"), (.openPalm, "Hold your open hand", "Close the wheel")])

@@ -2,6 +2,17 @@
 
 Show your palm to the camera, 40 to 80 cm away. A loose, half-open hand does nothing, so relax your hand between gestures.
 
+## Simple controls (on when you install AirOS)
+
+| Gesture | Result |
+|---|---|
+| Move your index finger, other fingers closed | Move the cursor |
+| Touch thumb and index finger | Click. Twice for a double-click, hold and move to drag. |
+| Open your hand and wave your fingers down or up | Scroll down or up. The way back is ignored, so just keep waving. |
+| Close your hand | Rest, or move your hand back without moving the cursor |
+
+Nothing else reacts, and the mode does not change with the app. Everything below needs Simple controls to be off (Command Center), except the gestures of Presentation, Draw and Media, which work when you open those modes yourself.
+
 ## Works in every mode
 
 | Gesture | Result |

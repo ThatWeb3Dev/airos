@@ -12,6 +12,8 @@ struct EngineConfig {
     var scrollSpeed: CGFloat = 1
     var naturalScroll = true
     var mapper = PointerMapper()
+    /// Only three gestures: one finger moves, a pinch clicks, waving several fingers scrolls.
+    var simple = false
 
     /// 0 needs large, clear gestures. 1 reacts to small ones.
     mutating func apply(sensitivity s: Double) {
@@ -85,6 +87,7 @@ final class GestureEngine {
     private var volume = StepTracker(step: 0.022), brightness = StepTracker(step: 0.045), playback = StepTracker(step: 0.21)
     private var zoomGrip = StepTracker(step: 0.17, settle: 0.2), twoHandZoom = StepTracker(step: 0.09, settle: 0.05)
     private var playHold = HoldDetector(0.35)
+    private var pointing = false, wave = WaveScroller()
 
     private var modeChanged = false
     private var pointer = CGPoint(x: 0.5, y: 0.5)
@@ -118,6 +121,9 @@ final class GestureEngine {
         swipe.distance = config.swipeDistance
         swipe.refractory = max(0.45, config.cooldown)
     }
+
+    /// Simple controls replace the pointer modes. Presentation, Draw and Media keep their own gestures.
+    private var isSimple: Bool { config.simple && [.mouse, .scroll, .window].contains(map.mode) }
 
     /// Tells the engine where the real cursor is, so that Trackpad style continues from there.
     func syncPointer(to p: CGPoint) { mapper.place(at: p) }
@@ -159,7 +165,7 @@ final class GestureEngine {
         // The fist works in every state, so control can always be switched off and on again.
         let busy = pressPoint != nil || inking || grabbing
         toggleHold.duration = map.mode == .presentation || map.mode == .draw ? 1.6 : 0.7
-        if toggleHold.update(pose == .fist && !busy && !wheelIsOpen, speed: palmSpeed, time: now) {
+        if toggleHold.update(pose == .fist && !busy && !wheelIsOpen && !isSimple, speed: palmSpeed, time: now) {
             isControlActive.toggle()
             cancelAll(&out)
             lastTrigger = now
@@ -173,6 +179,7 @@ final class GestureEngine {
 
         let raw = anchor.update(hand, lockBelow: config.pinchThreshold * 2, time: now)
         pointerRaw = raw
+        if isSimple && !wheelIsOpen { simple(hand, raw, now, &out); return out }
         let index = pinch.update(ratio: hand.pinchRatio(.index), valid: PoseClassifier.isPinchShaped(hand, .index) && hand.pinchRatio(.index) <= hand.pinchRatio(.middle), time: now)
         let middle = middlePinch.update(ratio: hand.pinchRatio(.middle), valid: PoseClassifier.isPinchShaped(hand, .middle) && hand.pinchRatio(.middle) < hand.pinchRatio(.index), time: now)
         if !pinch.isDown && !middlePinch.isDown && index == .none { pinchBlocked = false }
@@ -205,6 +212,28 @@ final class GestureEngine {
     private func settle(_ p: Pose, _ now: TimeInterval) {
         if p != candidate { candidate = p; candidateSince = now }
         if p == stablePose || now - candidateSince >= 0.07 { stablePose = p }
+    }
+
+    // MARK: - Simple controls
+
+    private func simple(_ hand: Hand, _ raw: CGPoint, _ now: TimeInterval, _ out: inout EngineOutput) {
+        // Only thumb and index finger matter for a click, whatever the other fingers do.
+        let ratio = hand.pinchRatio(.index)
+        let edge = pinch.update(ratio: ratio, valid: PoseClassifier.isPinchShaped(hand, .index), time: now)
+        if !pinch.isDown && edge == .none { pinchBlocked = false }
+        let index = hand.extension_(.index), middle = hand.extension_(.middle)
+        pointing = pointing ? index > 0.25 && middle < 0.7 : index > 0.5 && middle < 0.5
+
+        let nearPinch = ratio < config.pinchThreshold * 1.6
+        if pinch.isDown || edge != .none || pressPoint != nil || nearPinch || pointing {
+            wave.reset()
+            if nearPinch && !pinch.isDown && edge == .none && !pointing { _ = mapper.update(raw, time: now); return }
+            steerAndClick(edge, .none, raw, now, &out)
+            return
+        }
+        mapper.lift()
+        let dy = wave.update(hand, time: now)
+        if dy != 0 { out.intents.append(.scroll(dx: 0, dy: -dy * 1400 * config.scrollSpeed * (config.naturalScroll ? 1 : -1))) }
     }
 
     // MARK: - Modes
@@ -427,7 +456,7 @@ final class GestureEngine {
         if inking { out.intents.append(.inkEnd); inking = false }
         if lasering { out.intents.append(.laserOff); lasering = false }
         erasing = false; pinchBlocked = true
-        endScroll(); mapper.lift()
+        endScroll(); mapper.lift(); wave.reset(); pointing = false
         volume.reset(); brightness.reset(); playback.reset(); zoomGrip.reset(); twoHandZoom.reset()
         poseHolds = [:]; customHolds = [:]
         wheelHold.reset(); brushHold.reset(); fistErase.reset(); playHold.reset()

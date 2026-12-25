@@ -74,7 +74,8 @@ struct MousePage: View {
     var body: some View {
         Page(title: "Air Mouse", detail: "Your index finger moves the cursor in every app.") {
             UseMode(mode: .mouse)
-            Group_(title: "Gestures") {
+            SimplePanel()
+            if !model.prefs.simple { Group_(title: "Gestures") {
                 GestureList(lines: [
                     (.point, "Move your index finger", "Move the cursor"),
                     (.pinch, "Pinch index finger and thumb", "Click"),
@@ -86,18 +87,18 @@ struct MousePage: View {
                     (.openPalm, "Show your open hand", "Rest without moving the cursor"),
                     (.fist, "Hold a fist for a moment", "Switch control on or off"),
                 ])
-            }
+            } }
             Group_(title: "Cursor") {
-                PickerRow(title: "Movement", note: "Direct maps your hand area to the screen. Trackpad moves relative to where the cursor is, and an open hand lets you reposition.", value: $model.prefs.pointerStyle, options: PointerMapper.Style.allCases) { $0.title }
+                if !model.prefs.simple { PickerRow(title: "Movement", note: "Direct maps your hand area to the screen. Trackpad moves relative to where the cursor is, and an open hand lets you reposition.", value: $model.prefs.pointerStyle, options: PointerMapper.Style.allCases) { $0.title } }
                 SliderRow(title: "Speed", value: $model.prefs.cursorSpeed, range: 0.5...2.5) { String(format: "%.1f×", $0) }
-                if model.prefs.pointerStyle == .relative { SliderRow(title: "Acceleration", note: "Fast movements travel further.", value: $model.prefs.acceleration, range: 0...2) }
+                if model.prefs.pointerStyle == .relative && !model.prefs.simple { SliderRow(title: "Acceleration", note: "Fast movements travel further.", value: $model.prefs.acceleration, range: 0...2) }
+                if model.prefs.simple { SliderRow(title: "Scroll speed", value: $model.prefs.scrollSpeed, range: 0.3...3) { String(format: "%.1f×", $0) }; ToggleRow(title: "Wave down to go down the page", isOn: $model.prefs.naturalScroll) }
                 SliderRow(title: "Stabilization", note: "Higher is steadier, lower reacts faster.", value: $model.prefs.stabilization)
                 ToggleRow(title: "Precision mode", note: "Slows the cursor for small targets. Shortcut: \(model.prefs.shortcut(.precision).title)", isOn: $model.prefs.precision)
                 ToggleRow(title: "Cover all displays", isOn: $model.prefs.allDisplays)
                 ToggleRow(title: "Give way to the trackpad", note: "Hand control pauses for a moment whenever you touch the trackpad or mouse.", isOn: $model.prefs.yieldToTrackpad)
             }
-            CalibrationPanel()
-            ModeBindings(mode: .mouse)
+            if !model.prefs.simple { CalibrationPanel(); ModeBindings(mode: .mouse) }
         }
     }
 }

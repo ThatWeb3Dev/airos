@@ -334,4 +334,56 @@ final class EngineTests: XCTestCase {
         s.hold(.point, 100)
         XCTAssertLessThan(Date().timeIntervalSince(start) / 3000, 0.001, "each frame must cost well under a millisecond")
     }
+
+    // MARK: Simple controls
+
+    private func simpleSim() -> Sim { let s = Sim(); s.engine.config = Preferences().engineConfig(); return s }
+
+    func testSimpleOneFingerMovesCalmly() {
+        let s = simpleSim(); s.hold(.point, 0.5); let a = s.moves.last!
+        s.hold(.point, 1, moveBy: CGPoint(x: 0.2, y: 0)); s.hold(.point, 0.3)
+        let d = s.moves.last!.x - a.x
+        XCTAssertGreaterThan(d, 0.08); XCTAssertLessThan(d, 0.18, "slower than the hand")
+        s.hold(.fist, 0.5, moveBy: CGPoint(x: -0.3, y: 0)); let b = s.moves.last!; s.clear()
+        s.hold(.point, 0.4)
+        XCTAssertLessThan(s.moves.last!.distance(to: b), 0.05, "closing the hand repositions without moving the cursor")
+    }
+    func testSimplePinchClicksWithOtherFingersOpenOrClosed() {
+        for open in [false, true] {
+            let s = simpleSim(); s.hold(.point, 0.5); s.clear()
+            for a in [0.3, 0.6, 1.0, 1.0, 1.0, 1.0, 0.6, 0.3] {
+                var h = s.pinching(.index, a); if open { h.curl = [0, 0, 1 - a, 1 - a, 1 - a] }
+                s.hold(h, 0.034)
+            }
+            s.hold(.point, 0.5)
+            XCTAssertEqual(s.presses, [1], "open \(open)"); XCTAssertEqual(s.releases, 1); XCTAssertEqual(s.scrollY, 0)
+        }
+    }
+    func testSimpleWaveScrollsOneWayAndIgnoresTheReturn() {
+        for pose in [Pose.openPalm, .twoFingers, .peace, .three, .four] {
+            let s = simpleSim(); s.hold(pose, 0.5); s.clear()
+            for _ in 0..<3 { s.hold(pose, 0.25, moveBy: CGPoint(x: 0, y: 0.2)); s.hold(pose, 0.25, moveBy: CGPoint(x: 0, y: -0.2)) }
+            XCTAssertLessThan(s.scrollY, -500, "\(pose): waving down goes down")
+            XCTAssertFalse(s.intents.contains { if case .scroll(_, let y) = $0 { return y > 0 } else { return false } })
+            s.hold(pose, 0.7); s.clear()
+            s.hold(pose, 0.25, moveBy: CGPoint(x: 0, y: -0.2))
+            XCTAssertGreaterThan(s.scrollY, 100, "\(pose): waving up goes up")
+            XCTAssertTrue(s.presses.isEmpty && s.moves.isEmpty)
+        }
+    }
+    func testSimpleIgnoresEverythingElse() {
+        let s = simpleSim()
+        for p in [Pose.fist, .horns, .thumbsUp, .thumbsDown, .peace, .three, .call, .openPalm] { s.hold(p, 2) }
+        let other = s.intents.filter { if case .move = $0 { return false } else { return true } }
+        XCTAssertTrue(other.isEmpty, "\(other.prefix(3))"); XCTAssertTrue(s.engine.isControlActive)
+    }
+    func testSimpleWithRealHands() {
+        for r in RealHands.all {
+            let s = simpleSim()
+            for _ in 0..<20 { s.feed([Hand(side: .right, points: r.points, confidences: Array(repeating: r.confidence, count: 21))]) }
+            XCTAssertEqual(s.presses.count, r.pose == .pinch ? 1 : 0, r.name)
+            XCTAssertEqual(s.scrollY, 0, r.name)
+            if r.pose == .point { XCTAssertFalse(s.moves.isEmpty) }
+        }
+    }
 }

@@ -42,7 +42,9 @@ struct Onboarding: View {
     private func go(_ d: Int) {
         if d > 0, step == .area, let r = calibrator.region { model.prefs.region = r }
         if d > 0, step == .hand, let s = chooser.side { model.prefs.dominantHand = s }
-        guard let s = Step(rawValue: step.rawValue + d) else { return }
+        var next = step.rawValue + d
+        while model.prefs.simple, let s = Step(rawValue: next), s == .area || s == .swipe { next += d }      // Simple controls need neither
+        guard let s = Step(rawValue: next) else { return }
         withAnimation(.easeInOut(duration: 0.25)) { step = s }
         enter()
     }
@@ -107,9 +109,9 @@ struct Onboarding: View {
             }
         case .scroll:
             VStack(spacing: 0) {
-                heading("Scroll with two fingers", "Hold your index and middle finger together and move them up. Close your hand to bring it back down, then scroll again until you reach the end.")
+                heading(model.prefs.simple ? "Wave to scroll" : "Scroll with two fingers", model.prefs.simple ? "Open your hand and wave your fingers down to go down. Keep waving until you reach the end." : "Hold your index and middle finger together and move them up. Close your hand to bring it back down, then scroll again until you reach the end.")
                 HStack(spacing: 24) {
-                    PoseGlyph(pose: .twoFingers).frame(width: 110, height: 150)
+                    PoseGlyph(pose: model.prefs.simple ? .openPalm : .twoFingers).frame(width: 110, height: 150)
                     VStack(spacing: 10) { ForEach(0..<14, id: \.self) { i in RoundedRectangle(cornerRadius: 8).fill(.white.opacity(0.06)).frame(height: 72).overlay(alignment: .leading) { Text(i == 13 ? "You made it" : "\(i + 1)").foregroundStyle(i == 13 ? Palette.cyan : Palette.dim).padding(.leading, 16) } } }
                         .offset(y: -pad.offset).frame(width: 400, height: 250, alignment: .top).clipped().animation(.easeOut(duration: 0.1), value: pad.offset).panel(12)
                 }
@@ -125,8 +127,8 @@ struct Onboarding: View {
             }
         case .ready:
             VStack(spacing: 0) {
-                heading("You are ready", "Hold a fist for a moment to switch control on or off. Press \(model.prefs.shortcut(.emergency).title) at any time to stop everything.")
-                GestureList(lines: [(.point, "Point", "Move the cursor"), (.pinch, "Pinch", "Click, hold to drag"), (.twoFingers, "Two fingers", "Scroll"), (.fist, "Hold a fist", "Control on or off"), (model.prefs.wheelPose, "Hold \(model.prefs.wheelPose.title.lowercased())", "Command wheel"), (.openPalm, "Open hand", "Rest")]).panel(20)
+                heading("You are ready", (model.prefs.simple ? "" : "Hold a fist for a moment to switch control on or off. ") + "Press \(model.prefs.shortcut(.emergency).title) at any time to stop everything.")
+                GestureList(lines: model.prefs.simple ? SimplePanel.lines : [(.point, "Point", "Move the cursor"), (.pinch, "Pinch", "Click, hold to drag"), (.twoFingers, "Two fingers", "Scroll"), (.fist, "Hold a fist", "Control on or off"), (model.prefs.wheelPose, "Hold \(model.prefs.wheelPose.title.lowercased())", "Command wheel"), (.openPalm, "Open hand", "Rest")]).panel(20)
                 Text("Every gesture is in the Gesture Guide in the sidebar.").font(.body13).foregroundStyle(Palette.dim).padding(.top, 16)
             }
         }

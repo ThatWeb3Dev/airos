@@ -90,6 +90,7 @@ struct CommandCenter: View {
                     Button { model.cinematic = true; if let w = NSApp.keyWindow, !w.styleMask.contains(.fullScreen) { w.toggleFullScreen(nil) } } label: { Label("Cinematic mode", systemImage: "arrow.up.left.and.arrow.down.right") }.buttonStyle(QuietButton())
                 }
                 if !model.accessibility { AccessibilityNotice() }
+                SimplePanel()
                 HStack(alignment: .top, spacing: 16) {
                     CameraStage(live: live).layoutPriority(1)
                     Readouts(live: live).frame(width: 236)
@@ -99,7 +100,7 @@ struct CommandCenter: View {
                     status("Camera", model.camera.title, good: model.camera == .running)
                     status("Accessibility", model.accessibility ? "Allowed" : "Not allowed", good: model.accessibility)
                     status("Front app", model.frontApp?.name ?? "None", good: nil)
-                    status("Profile", model.activeProfile?.name ?? (model.prefs.autoProfiles ? "None for this app" : "Off"), good: nil)
+                    status("Profile", model.activeProfile?.name ?? (model.prefs.autoProfiles && !model.prefs.simple ? "None for this app" : "Off"), good: nil)
                     Spacer()
                 }.panel(15)
             }.padding(.horizontal, 26).padding(.top, 34).padding(.bottom, 24)
@@ -113,6 +114,18 @@ struct CommandCenter: View {
                 Text(v).font(.system(size: 13, weight: .medium)).lineLimit(1)
             }
         }
+    }
+}
+
+/// The three gestures of Simple controls, and the switch for all the others.
+struct SimplePanel: View {
+    @EnvironmentObject var model: AppModel
+    static let lines: [(Pose, String, String)] = [(.point, "Index finger only", "Move the cursor"), (.pinch, "Thumb and index finger touch", "Click"), (.openPalm, "Wave your open fingers up or down", "Scroll up or down")]
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ToggleRow(title: "Simple controls", note: model.prefs.simple ? "Only these three gestures work, in every app. Close your hand to rest or to reposition it." : "All gestures are on. Each mode has its own.", isOn: $model.prefs.simple)
+            if model.prefs.simple { HStack(spacing: 14) { ForEach(Self.lines.indices, id: \.self) { i in GestureLine(pose: Self.lines[i].0, gesture: Self.lines[i].1, result: Self.lines[i].2) } } }
+        }.panel(15, lit: model.prefs.simple)
     }
 }
 

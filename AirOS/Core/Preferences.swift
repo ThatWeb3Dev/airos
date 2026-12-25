@@ -80,6 +80,7 @@ enum HotKey: String, Codable, CaseIterable, Identifiable {
 
 struct Preferences: Codable {
     var onboarded = false
+    var simple = true
     var dominantHand = Side.right
     var swapSides = false
     var sensitivity = 0.5
@@ -139,6 +140,15 @@ struct Preferences: Codable {
         c.mapper.speed = cursorSpeed
         c.mapper.acceleration = acceleration
         c.mapper.precision = precision
+        c.simple = simple
+        if simple {      // a calm pointer that moves from where it is, like a trackpad
+            c.mapper.style = .relative
+            c.mapper.region = CGRect(x: 0, y: 0, width: 1, height: 0.62)
+            c.mapper.speed = 0.55 * cursorSpeed
+            c.mapper.acceleration = 0.9
+            c.stabilization = max(stabilization, 0.6)
+            c.pinchThreshold = max(c.pinchThreshold, 0.36)
+        }
         return c
     }
 
@@ -150,6 +160,7 @@ struct Preferences: Codable {
             if let v = try? c.decodeIfPresent(T.self, forKey: k) { p[keyPath: path] = v }
         }
         var p = Preferences()
+        get(.simple, \.simple, &p)
         get(.onboarded, \.onboarded, &p)
         get(.dominantHand, \.dominantHand, &p)
         get(.swapSides, \.swapSides, &p)

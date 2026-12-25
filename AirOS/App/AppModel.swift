@@ -52,7 +52,7 @@ import SwiftUI
     private init() {
         let p = UserDefaults.standard.data(forKey: "preferences").flatMap { try? JSONDecoder().decode(Preferences.self, from: $0) } ?? Preferences()
         prefs = p
-        mode = p.mode
+        mode = p.simple ? .mouse : p.mode
     }
 
     func launch() {
@@ -85,7 +85,8 @@ import SwiftUI
             guard await Permissions.requestCamera() else { camera = .denied; return }
             isTracking = true; controlActive = true
             lastTick = Date()
-            pipeline.edit { $0.isControlActive = true }
+            let cursor = Displays.shared.unit(PointerDriver.cursor)
+            pipeline.edit { $0.isControlActive = true; $0.syncPointer(to: cursor) }
             pushConfig(); pushMap(); updateRoute()
             pipeline.performance = prefs.performance
             pipeline.start(deviceID: prefs.cameraID)
@@ -139,7 +140,7 @@ import SwiftUI
     }
 
     var activeProfile: AppProfile? {
-        guard prefs.autoProfiles, let id = frontApp?.id else { return nil }
+        guard prefs.autoProfiles, !prefs.simple, let id = frontApp?.id else { return nil }
         return prefs.profiles.first { $0.bundleID == id && $0.isEnabled }
     }
 
@@ -148,7 +149,7 @@ import SwiftUI
         m.modeBindings = prefs.bindings(mode)
         if let p = activeProfile, p.mode == mode { m.profileBindings = p.bindings }
         m.wheelPose = prefs.wheelPose
-        let custom = prefs.customGestures
+        let custom = prefs.simple ? [] : prefs.customGestures
         pipeline.edit { $0.map = m; $0.customGestures = custom }
     }
     private func pushConfig() {
@@ -165,6 +166,7 @@ import SwiftUI
         saveTask?.cancel()
         saveTask = Task { try? await Task.sleep(for: .seconds(0.4)); if !Task.isCancelled { savePreferences() } }
         pushConfig(); pushMap()
+        if prefs.simple && !old.simple { setMode(.mouse) }
         if old.hotKeys != prefs.hotKeys { registerHotKeys() }
         if old.allDisplays != prefs.allDisplays { Displays.shared.refresh(spanAll: prefs.allDisplays); stage.rebuild() }
         if old.cameraID != prefs.cameraID || old.performance != prefs.performance { restart() }
@@ -204,7 +206,7 @@ import SwiftUI
             case .press(let p, let n): did(n > 1 ? "Double pinch" : "Pinch", n > 1 ? "Double-click" : "Click", at: p)
             case .release: stage.cursorReleased()
             case .rightClick: did("Middle pinch", "Right-click", at: nil)
-            case .scroll: scrolled = true; if !scrolling { did("Two-finger scroll", "Scroll", at: nil, sound: false) }
+            case .scroll: scrolled = true; if !scrolling { did(prefs.simple ? "Wave" : "Two-finger scroll", "Scroll", at: nil, sound: false) }
             case .zoom(let n):
                 if accessibility { for _ in 0..<abs(n) { Keyboard.press(n > 0 ? 24 : 27, .maskCommand) } }
                 if Date().timeIntervalSince(zoomedAt) > 1 { did("Spread or close", n > 0 ? "Zoom in" : "Zoom out", at: nil) }

@@ -33,7 +33,7 @@ The project signs the app to run locally, which needs no developer account. With
 
 Start with the [gesture guide](GESTURES.md), which is also in the app. The three things to know:
 
-- **Hold a fist** for a moment to switch control on or off.
+- **Simple controls** are on at first: one finger moves, a pinch clicks, waving open fingers scrolls. Switch them off in the Command Center to use everything else, such as **holding a fist** to switch control on or off.
 - Press **⌃⌥⌘X** at any time to stop everything, including the camera.
 - Touching the **trackpad** always takes over from your hands.
 

@@ -195,3 +195,39 @@ struct CalibrationBuilder {
         return r.intersection(CGRect(x: 0, y: 0, width: aspect, height: 1))
     }
 }
+
+/// Scrolls when several fingers wave up or down. The first quick movement sets the direction. The way
+/// back is ignored, so waving down again and again keeps scrolling down. After a short rest, or after
+/// the hand closes, the other direction can start.
+struct WaveScroller {
+    private var filter = OneEuroFilter(minCutoff: 2.5, beta: 10)
+    private var openSince: TimeInterval?, lastOpen: TimeInterval = -10, restSince: TimeInterval?
+    private var last: (p: CGPoint, t: TimeInterval)?
+    private var direction: CGFloat = 0
+    /// Slower movement than this, in picture heights per second, does nothing.
+    let minimumSpeed: CGFloat = 0.3
+
+    mutating func reset() { openSince = nil; last = nil; restSince = nil; direction = 0; filter.reset() }
+
+    /// Weighted distance moved, in picture heights. Positive is down.
+    mutating func update(_ hand: Hand, time: TimeInterval) -> CGFloat {
+        let open = [Finger.index, .middle, .ring, .little].filter { hand.extension_($0) > 0.5 }.count >= 2
+        if open { lastOpen = time; if openSince == nil { openSince = time } }
+        // Fingers may bend during a wave, so a short closed moment does not end it.
+        guard let since = openSince, open || (direction != 0 && time - lastOpen < 0.3) else { reset(); return 0 }
+        guard time - since > 0.13 else { return 0 }       // opening the hand also moves the fingertips
+        let p = filter.filter(hand[.indexTip].lerp(to: hand[.middleTip], 0.5), at: time)
+        defer { last = (p, time) }
+        guard let l = last, time > l.t else { return 0 }
+        let d = p - l.p, v = abs(d.y) / CGFloat(time - l.t)
+        guard v > minimumSpeed, abs(d.y) > abs(d.x) else {
+            if restSince == nil { restSince = time }
+            if time - restSince! > 0.3 { direction = 0 }
+            return 0
+        }
+        restSince = nil
+        let sign: CGFloat = d.y > 0 ? 1 : -1
+        if direction == 0 { direction = sign }
+        return sign == direction ? d.y * (0.6 + min(v, 3) * 0.6) : 0
+    }
+}
