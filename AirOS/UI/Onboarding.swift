@@ -3,12 +3,12 @@ import SwiftUI
 struct Onboarding: View {
     enum Step: Int, CaseIterable { case welcome, camera, accessibility, hand, area, click, scroll, swipe, ready }
     @EnvironmentObject var model: AppModel
-    @State private var step: Step
+    @Local private var step: Step
     @StateObject private var chooser = HandChooser()
     @StateObject private var calibrator = Calibrator()
     @StateObject private var pad = PracticePad()
 
-    init(step: Step = .welcome) { _step = State(initialValue: step) }
+    init(step: Step = .welcome) { _step = Local(wrappedValue: step) }
 
     var body: some View {
         VStack(spacing: 0) {

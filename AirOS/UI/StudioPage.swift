@@ -2,8 +2,8 @@ import SwiftUI
 
 struct StudioPage: View {
     @EnvironmentObject var model: AppModel
-    @State private var editing: CustomGesture?
-    @State private var test: RecognitionTest?
+    @Local private var editing: CustomGesture? = nil
+    @Local private var test: RecognitionTest? = nil
 
     var body: some View {
         Page(title: "Gesture Studio", detail: "Give your own hand signs an action. They work in every mode, unless the mode needs that sign for itself.") {
@@ -63,10 +63,10 @@ struct ShapeGlyph: View {
 struct GestureEditor: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
-    @State var gesture: CustomGesture
+    @Local var gesture: CustomGesture
     let isNew: Bool
     @StateObject private var recorder = ShapeRecorder()
-    @State private var recording = false
+    @Local private var recording = false
 
     private var pose: Pose? { if case .pose(let p) = gesture.source { return p } else { return nil } }
 

@@ -1,9 +1,28 @@
 name: Build
 on:
-  workflow_dispatch:      # start it by hand on the Actions page; results go to the build-output branch
+  push:
+    branches: [verify]     # push here, or start it by hand on the Actions page
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
+  no-xcode:       # builds the way a Mac without Xcode does: only Apple's command line tools
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out/shots
+          { sw_vers; ls /Applications | grep Xcode; ls /Library/Developer/CommandLineTools/SDKs
+            for s in /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk /Applications/Xcode*.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk; do
+              echo "$s State is a macro: $(grep -rlE 'macro State\(' $s/System/Library/Frameworks/SwiftUI*.framework/Versions/A/Modules 2>/dev/null | wc -l)"; done; } > out/tools.txt 2>&1
+          export DEVELOPER_DIR=/Library/Developer/CommandLineTools
+          xcrun swiftc --version >> out/tools.txt 2>&1; xcodebuild -version >> out/tools.txt 2>&1 || true
+          AIROS_DEST=/tmp/inst AIROS_NO_OPEN=1 bash install.sh > out/install.txt 2>&1; echo "exit $?" >> out/install.txt
+          cp build/log.txt out/log.txt
+          /tmp/inst/AirOS.app/Contents/MacOS/AirOS & P=$!; sleep 8; kill -0 $P && echo RUNS >> out/install.txt; screencapture -x -t jpg out/shots/clt.jpg; kill -9 $P || true
+          git config user.name ThatWeb3Dev; git config user.email 153332791+ThatWeb3Dev@users.noreply.github.com
+          git checkout -q --orphan build-output-clt; git rm -rfq --cached .; git add -f out; git commit -qm "Build output"; git push -f origin build-output-clt
   build:
     runs-on: macos-15
     timeout-minutes: 20

@@ -16,7 +16,7 @@ struct UseMode: View {
 struct ActionMenu: View {
     @Binding var action: Action
     var choices = Action.choices
-    @State private var recording = false
+    @Local private var recording = false
     var body: some View {
         Menu {
             ForEach(choices) { a in Button(a.title) { action = a } }
@@ -58,7 +58,7 @@ struct BindingsEditor: View {
 struct ModeBindings: View {
     @EnvironmentObject var model: AppModel
     let mode: Mode
-    @State private var open = false
+    @Local private var open = false
     var body: some View {
         Group_(title: "Gesture assignments", note: "Gestures that \(mode.title) uses for its own controls are not listed, so they cannot clash.") {
             DisclosureGroup(open ? "Hide assignments" : "Change assignments", isExpanded: $open) {
@@ -105,7 +105,7 @@ struct MousePage: View {
 struct CalibrationPanel: View {
     @EnvironmentObject var model: AppModel
     @StateObject private var calibrator = Calibrator()
-    @State private var running = false
+    @Local private var running = false
     var body: some View {
         Group_(title: "Hand area", note: "The part of the camera picture that covers your whole screen.") {
             if running {

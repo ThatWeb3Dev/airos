@@ -4,7 +4,7 @@ import SwiftUI
 
 struct ProfilesPage: View {
     @EnvironmentObject var model: AppModel
-    @State private var open: String?
+    @Local private var open: String? = nil
     var body: some View {
         Page(title: "Application Profiles", detail: "AirOS switches to the right mode when you change apps.") {
             ToggleRow(title: "Switch modes automatically", isOn: $model.prefs.autoProfiles).panel(14)
@@ -40,7 +40,7 @@ struct ProfilesPage: View {
 
 struct AnalyticsPage: View {
     @ObservedObject var store: AnalyticsStore
-    @State private var confirming = false
+    @Local private var confirming = false
     private var recent: [DayStats] {
         let known = Dictionary(uniqueKeysWithValues: store.log.days.map { ($0.day, $0) })
         return (0..<14).reversed().map { i in let k = AnalyticsLog.key(Calendar.current.date(byAdding: .day, value: -i, to: Date())!); return known[k] ?? DayStats(day: k) }
@@ -122,7 +122,7 @@ struct GuidePage: View {
 
 struct SettingsPage: View {
     @EnvironmentObject var model: AppModel
-    @State private var cameras: [AVCaptureDevice] = []
+    @Local private var cameras: [AVCaptureDevice] = []
     var body: some View {
         Page(title: "Settings", detail: "Changes apply right away.") {
             Group_(title: "Hands and gestures") {

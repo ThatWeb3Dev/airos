@@ -6,8 +6,8 @@ import SwiftUI
 struct ShortcutField: View {
     let value: KeyShortcut?
     let onRecord: (KeyShortcut) -> Void
-    @State private var listening = false
-    @State private var monitor: Any?
+    @Local private var listening = false
+    @Local private var monitor: Any? = nil
 
     var body: some View {
         Button { listening ? stop() : listen() } label: {
