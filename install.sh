@@ -15,23 +15,30 @@ if ! xcrun --find swiftc >/dev/null 2>&1; then
 fi
 
 APP=build/AirOS.app; rm -rf "$APP"
+# If this Mac cannot compile AirOS, the ready-built copy that comes with the download is used.
+failed() {
+  grep -E "error:" build/log.txt | sort -u | head -5
+  [ -f prebuilt/AirOS-app.zip ] || stop "The build failed. The full log is $PWD/build/log.txt"
+  echo "The build failed (log: $PWD/build/log.txt). Installing the ready-built copy instead."
+  rm -rf "$APP"; ditto -x -k prebuilt/AirOS-app.zip build || stop "The ready-built copy could not be unpacked."
+}
 XCODE=$(xcodebuild -version 2>/dev/null | awk '/^Xcode/ {split($2, v, "."); print v[1]}')
 if [ -z "${AIROS_NO_XCODE:-}" ] && [ "${XCODE:-0}" -ge 16 ]; then
   echo "Building with Xcode $XCODE. This takes about a minute."
   xcodebuild -project AirOS.xcodeproj -scheme AirOS -configuration Release -derivedDataPath build/xcode -destination 'generic/platform=macOS' ONLY_ACTIVE_ARCH=NO ARCHS="$(uname -m)" build > build/log.txt 2>&1 \
-    || { grep -E "error:" build/log.txt | sort -u | head; stop "The build failed. The full log is build/log.txt"; }
-  ditto build/xcode/Build/Products/Release/AirOS.app "$APP"
+    && ditto build/xcode/Build/Products/Release/AirOS.app "$APP" || failed
 else
   echo "Building with the command line tools. This takes about a minute."
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
   find AirOS -name '*.swift' > build/files.txt
-  xcrun swiftc -O -whole-module-optimization -parse-as-library -swift-version 5 -module-name AirOS -target "$(uname -m)-apple-macos14.0" \
-    -o "$APP/Contents/MacOS/AirOS" $(cat build/files.txt) > build/log.txt 2>&1 || { grep -E "error:" build/log.txt | sort -u | head; stop "The build failed. The full log is build/log.txt"; }
-  sed -e 's/$(EXECUTABLE_NAME)/AirOS/; s/$(PRODUCT_BUNDLE_IDENTIFIER)/com.airos.app/; s/$(MARKETING_VERSION)/1.0/; s/$(CURRENT_PROJECT_VERSION)/1/; s/$(MACOSX_DEPLOYMENT_TARGET)/14.0/' AirOS/Resources/Info.plist > "$APP/Contents/Info.plist"
-  /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string AppIcon" "$APP/Contents/Info.plist"
-  rm -rf build/AppIcon.iconset; mkdir build/AppIcon.iconset; cp AirOS/Resources/Assets.xcassets/AppIcon.appiconset/*.png build/AppIcon.iconset/
-  iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns" || stop "The icon could not be made."
-  codesign --force --options runtime --entitlements AirOS/Resources/AirOS.entitlements --sign - "$APP" 2>> build/log.txt || stop "The app could not be signed."
+  if xcrun swiftc -O -whole-module-optimization -parse-as-library -swift-version 5 -module-name AirOS -target "$(uname -m)-apple-macos14.0" \
+    -o "$APP/Contents/MacOS/AirOS" $(cat build/files.txt) > build/log.txt 2>&1; then
+    sed -e 's/$(EXECUTABLE_NAME)/AirOS/; s/$(PRODUCT_BUNDLE_IDENTIFIER)/com.airos.app/; s/$(MARKETING_VERSION)/1.0/; s/$(CURRENT_PROJECT_VERSION)/1/; s/$(MACOSX_DEPLOYMENT_TARGET)/14.0/' AirOS/Resources/Info.plist > "$APP/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string AppIcon" "$APP/Contents/Info.plist"
+    rm -rf build/AppIcon.iconset; mkdir build/AppIcon.iconset; cp AirOS/Resources/Assets.xcassets/AppIcon.appiconset/*.png build/AppIcon.iconset/
+    iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns" || stop "The icon could not be made."
+    codesign --force --options runtime --entitlements AirOS/Resources/AirOS.entitlements --sign - "$APP" 2>> build/log.txt || stop "The app could not be signed."
+  else failed; fi
 fi
 codesign --verify "$APP" || stop "The app's signature is not valid."
 

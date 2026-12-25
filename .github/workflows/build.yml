@@ -20,6 +20,9 @@ jobs:
           xcrun swiftc --version >> out/tools.txt 2>&1; xcodebuild -version >> out/tools.txt 2>&1 || true
           AIROS_DEST=/tmp/inst AIROS_NO_OPEN=1 bash install.sh > out/install.txt 2>&1; echo "exit $?" >> out/install.txt
           cp build/log.txt out/log.txt
+          mkdir -p prebuilt; ditto -c -k --keepParent build/AirOS.app prebuilt/AirOS-app.zip; echo 'broken' > AirOS/Core/Broken.swift
+          AIROS_DEST=/tmp/fallback AIROS_NO_OPEN=1 bash install.sh > out/fallback.txt 2>&1; echo "exit $?" >> out/fallback.txt; codesign --verify /tmp/fallback/AirOS.app && echo VALID >> out/fallback.txt
+          rm -rf AirOS/Core/Broken.swift prebuilt
           /tmp/inst/AirOS.app/Contents/MacOS/AirOS & P=$!; sleep 8; kill -0 $P && echo RUNS >> out/install.txt; screencapture -x -t jpg out/shots/clt.jpg; kill -9 $P || true
           git config user.name ThatWeb3Dev; git config user.email 153332791+ThatWeb3Dev@users.noreply.github.com
           git checkout -q --orphan build-output-clt; git rm -rfq --cached .; git add -f out; git commit -qm "Build output"; git push -f origin build-output-clt
