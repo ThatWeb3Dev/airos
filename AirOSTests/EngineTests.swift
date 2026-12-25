@@ -380,7 +380,12 @@ final class EngineTests: XCTestCase {
     func testSimpleWithRealHands() {
         for r in RealHands.all {
             let s = simpleSim()
-            for _ in 0..<20 { s.feed([Hand(side: .right, points: r.points, confidences: Array(repeating: r.confidence, count: 21))]) }
+            func show(_ x: [CGPoint], _ n: Int) { for _ in 0..<n { s.feed([Hand(side: .right, points: x, confidences: Array(repeating: 0.9, count: 21))]) } }
+            show(r.points, 20)
+            XCTAssertTrue(s.presses.isEmpty, "a hand that appears already pinched must not click: \(r.name)")
+            // From a real pointing hand into this pose
+            s.nothing(0.5); s.clear()
+            show(RealHands.all.first { $0.pose == .point }!.points, 15); show(r.points, 20)
             XCTAssertEqual(s.presses.count, r.pose == .pinch ? 1 : 0, r.name)
             XCTAssertEqual(s.scrollY, 0, r.name)
             if r.pose == .point { XCTAssertFalse(s.moves.isEmpty) }
