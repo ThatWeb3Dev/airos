@@ -1,0 +1,10 @@
+Building with the command line tools. This takes about a minute.
+  | `- error: cannot find 'broken' in scope
+  | `- error: expressions are not allowed at the top level
+AirOS/Core/Broken.swift:1:1: error: cannot find 'broken' in scope
+AirOS/Core/Broken.swift:1:1: error: expressions are not allowed at the top level
+The build failed (log: /Users/runner/work/airos/airos/build/log.txt). Installing the ready-built copy instead.
+
+AirOS 1.2 is installed in /tmp/fallback.
+exit 0
+VALID
