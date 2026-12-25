@@ -105,6 +105,16 @@ import SwiftUI
             log((after?.minX ?? 0) - (before?.minX ?? 0) > 100, "drag a window", "\(before?.minX ?? -1) to \(after?.minX ?? -1)")
             let min = await withCheckedContinuation { k in m.windows.minimize { k.resume(returning: $0) } }
             log(min, "minimize")
+            // While another app is in front, AirOS must recognise its own cursor and scroll events.
+            var own = 0, signed = 0, foreign = 0
+            let watch = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .scrollWheel]) { e in
+                if e.cgEvent?.getIntegerValueField(.eventSourceUserData) == PointerDriver.signature { signed += 1 }
+                if m.pointer.isOwn(e) { own += 1 } else { foreign += 1 }
+            }
+            for i in 0..<40 { m.pointer.move(to: CGPoint(x: 300 + i * 6, y: 300 + i * 2)); if i % 4 == 0 { m.pointer.scroll(dx: 0, dy: -30) }; await wait(0.03) }
+            await wait(0.4)
+            log(own > 10 && foreign == 0, "own events recognised in other apps", "\(own) own, \(signed) signed, \(foreign) mistaken")
+            if let watch { NSEvent.removeMonitor(watch) }
             app.forceTerminate()
         } else { log(false, "TextEdit did not open") }
 

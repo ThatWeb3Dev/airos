@@ -77,7 +77,7 @@ final class WindowControl {
     /// Runs `body` with the front window. Call from the main thread.
     private func command(_ done: @escaping (Bool) -> Void, _ body: @escaping (Target) -> Bool) {
         let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier
-        let mine = pid == me ? NSApp.windows.first { $0.isVisible && $0.canBecomeMain } : nil
+        let mine = pid == me ? NSApp.mainWindow ?? NSApp.windows.first { $0.isVisible && $0.canBecomeMain } : nil
         queue.async {
             var ok = false
             if let mine { ok = body(.own(mine)) }

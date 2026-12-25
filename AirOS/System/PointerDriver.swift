@@ -21,6 +21,19 @@ final class PointerDriver {
     /// Time constant of the glide, in seconds.
     private let glide = 0.016
 
+    private let lock = NSLock()
+    private var posted: (point: CGPoint, time: TimeInterval) = (.zero, 0), scrolledAt: TimeInterval = 0
+
+    /// Whether an event came from AirOS. The signature should tell, but in case macOS drops it on the way to
+    /// a monitor, an event where and when AirOS just moved the cursor also counts as its own.
+    func isOwn(_ e: NSEvent) -> Bool {
+        if e.cgEvent?.getIntegerValueField(.eventSourceUserData) == Self.signature { return true }
+        lock.lock(); defer { lock.unlock() }
+        let now = CACurrentMediaTime()
+        if e.type == .scrollWheel { return now - scrolledAt < 0.25 }
+        return now - posted.time < 0.15 && posted.point.distance(to: Self.cursor) < 4
+    }
+
     static var cursor: CGPoint { CGEvent(source: nil)?.location ?? .zero }
 
     /// The user touched the trackpad or mouse. Hand movement waits until they stop.
@@ -88,6 +101,7 @@ final class PointerDriver {
             e.setIntegerValueField(.mouseEventDeltaX, value: Int64(p.x - current.x))
             e.setIntegerValueField(.mouseEventDeltaY, value: Int64(p.y - current.y))
         }
+        lock.lock(); posted = (p, CACurrentMediaTime()); lock.unlock()
         e.post(tap: .cghidEventTap)
     }
 
@@ -116,6 +130,7 @@ final class PointerDriver {
             let x = whole.x.rounded(.towardZero), y = whole.y.rounded(.towardZero)
             carry = CGPoint(x: whole.x - x, y: whole.y - y)
             if x != 0 || y != 0 {
+                lock.lock(); scrolledAt = now; lock.unlock()
                 CGEvent(scrollWheelEvent2Source: source, units: .pixel, wheelCount: 2, wheel1: Int32(y), wheel2: Int32(x), wheel3: 0)?.post(tap: .cghidEventTap)
             }
             busy = true

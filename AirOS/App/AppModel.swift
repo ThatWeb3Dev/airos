@@ -328,7 +328,7 @@ import SwiftUI
         let mask: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDown, .leftMouseDragged, .rightMouseDown, .scrollWheel]
         let seen: (NSEvent) -> Void = { [weak self] e in
             guard let self, isTracking, prefs.yieldToTrackpad, practice == nil,
-                  e.cgEvent?.getIntegerValueField(.eventSourceUserData) != PointerDriver.signature else { return }
+                  !pointer.isOwn(e) else { return }
             pointer.yieldToUser()
             if Date().timeIntervalSince(lastSync) > 0.1 {
                 lastSync = Date()
